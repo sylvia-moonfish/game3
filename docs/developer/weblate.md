@@ -15,7 +15,7 @@ Weblate pulls `main` over public HTTPS and sends changes back as pull requests f
 
 Weblate never pulls on a schedule, and it can't receive GitHub webhooks. Press **Update** on the `noera` project before reviewing or editing, so the work runs against the latest `main`.
 
-**Review from a personal account, not `admin`.** Weblate commits under the account that made the change, so give that account the reviewer's git name and email. Also set its commit email to that address and its commit name to public: by default Weblate commits under a private placeholder address. Add the account to the `noera` project's **VCS** team (role "Manage repository"), or it can't press Update or Commit. Editing Korean needs no other team: the built-in **Users** team's "Power user" role allows it while the `noera` project is Public. `admin` is only for setup.
+**Review from a personal account, not `admin`.** Weblate commits under the account that made the change, so give that account the reviewer's git name and email. Also set its commit email to that address and its commit name to public: by default Weblate commits under a private placeholder address. Add the account to the `noera` project's **VCS** team (role "Manage repository"), or it can't press Update or Commit. Editing Korean needs no other team: the built-in **Users** team's "Power user" role allows it while the `noera` project is Public. Korean is edited as a line of the Korean translation. Weblate's "Edit source string" dialog stays disabled, because it needs key management, so a permission check on `meta:unit.edit_source` reads False. `admin` is only for setup.
 
 ## After working: Commit
 
@@ -51,7 +51,7 @@ Each folder with text is one component in the `noera` project, named and slugged
 
 ## Scripting Weblate
 
-- **An agent session runs these through the `weblate-shell` skill** ([.claude/skills/weblate-shell](../../.claude/skills/weblate-shell/SKILL.md)). It covers the status check, the component script, Python snippets and source greps, without the quoting below.
+- **An agent session runs these through the `weblate-shell` skill** ([.claude/skills/weblate-shell](../../.claude/skills/weblate-shell/SKILL.md)). It covers the status check, the component script, Python snippets, source greps and function source, without the quoting below.
 - **Weblate's behaviour and setting names are read in the installed source**, at `/app/venv/lib/python3.*/site-packages/weblate` in the `weblate` container, never recalled from memory or the online docs. Before work on an issue that names a Weblate setting or add-on, check that it exists there; settings move between versions.
 - **Pipe scripts in over stdin**: Python into `docker compose exec -T weblate weblate shell`, shell commands into `docker compose exec -T weblate bash`. Nested `bash -c` quoting through `wsl` and `docker` breaks.
 

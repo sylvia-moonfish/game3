@@ -1,6 +1,6 @@
 # Runs one thing against the local Weblate install. See SKILL.md.
 param(
-    [ValidateSet('status', 'create', 'update', 'check', 'python', 'source')]
+    [ValidateSet('status', 'create', 'update', 'check', 'python', 'source', 'def')]
     [Parameter(Mandatory = $true, Position = 0)]
     [string]$Mode,
     # create: the text folder (`shared` or a feature name).
@@ -10,7 +10,9 @@ param(
     # source: an extended regex for grep, and an optional subfolder of the
     # installed weblate package (`trans/models`, say).
     [string]$Pattern,
-    [string]$Under = ''
+    [string]$Under = '',
+    # def: a dotted name (`weblate.auth.permissions.check_unit_add`, say).
+    [string]$Name
 )
 
 $ErrorActionPreference = 'Stop'
@@ -38,8 +40,9 @@ function Invoke-Compose([string[]]$Arguments) {
 }
 
 # sed drops a UTF-8 BOM (PowerShell's Out-File writes one), which Python rejects.
+# --no-imports skips the shell's automatic imports and the line announcing them.
 function Invoke-DjangoShell([string]$Script, [string]$EnvArgs = '') {
-    Invoke-Compose @('sh', '-c', "sed '1s/^\xEF\xBB\xBF//' $Script | docker compose exec -T $EnvArgs weblate weblate shell")
+    Invoke-Compose @('sh', '-c', "sed '1s/^\xEF\xBB\xBF//' $Script | docker compose exec -T $EnvArgs weblate weblate shell --no-imports")
 }
 
 if ($Mode -eq 'status') {
@@ -76,6 +79,10 @@ switch ($Mode) {
         if (-not $Pattern) { throw 'source needs -Pattern' }
         $python = (wsl -d $Distro --cd $Compose --exec docker compose exec -T weblate ls /app/venv/lib | Select-Object -First 1).Trim()
         $root = "/app/venv/lib/$python/site-packages/weblate"
-        Invoke-Compose @('docker', 'compose', 'exec', '-T', '-w', $root, 'weblate', 'grep', '-rnE', '--include=*.py', '-e', $Pattern, "./$Under")
+        Invoke-Compose @('docker', 'compose', 'exec', '-T', '-w', $root, 'weblate', 'grep', '-rnE', '--include=*.py', '--exclude-dir=migrations', '-e', $Pattern, "./$Under")
+    }
+    'def' {
+        if ($Name -notmatch '^[A-Za-z_][A-Za-z0-9_.]*$') { throw 'def needs -Name <dotted.name>' }
+        Invoke-DjangoShell (ConvertTo-WslPath (Join-Path $PSScriptRoot 'getsource.py')) "-e WEBLATE_DEF=$Name"
     }
 }
