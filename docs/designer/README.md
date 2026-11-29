@@ -23,5 +23,5 @@ Record design decisions in this compartment, not as ADRs: once the design docs a
 
 ## Index
 
-- [inspection.md](inspection.md): what makes an **Applicant** acceptable, and the **Verdict**. Read before designing documents, faults, desk tools or what follows a judgement.
+- [inspection.md](inspection.md): what makes an **Applicant** acceptable, what a **Document** shows, and the **Verdict**. Read before designing documents, faults, desk tools or what follows a judgement.
 - [daily-cycle.md](daily-cycle.md): what resets each day for **Applicants**, **Workers**, **Inspections** and **Gig** assignments. Read before designing anything that spans days.

@@ -6,8 +6,20 @@ Read this before designing anything the player judges at the desk: documents, fa
 
 - An **Applicant** is acceptable when every **Regulation** in force holds for their documents. If any one fails, they are to be rejected.
 - A **Regulation** can require a document, constrain a fact shown on a document, or require two or more documents to agree with each other.
+- Any of these can be conditional: it applies only when a field on a **Document** has a given value, such as a work permit required only when the **Applicant**'s status is non-citizen. Decided in #65.
 - Being qualified to work in the area and having complete documents are not separate checks: each is a kind of **Regulation**. An **Applicant** proves they are qualified through the documents they submit.
 - **Regulations** judge only the documents the **Applicant** submits.
+
+## Documents
+
+Decided in #65. Which kinds exist and the fields of each are #79.
+
+- The kinds of **Document** form a fixed catalogue. Every **Document** of a kind shows the same fields.
+- This compartment names each kind by what it is for, such as "identity **Document**". Who issues it in the world, and its in-world name, are the writer's, in #72.
+- Every field is a fact about the **Applicant** (name, species…) or about the **Document** itself (date of issue, issuer, number). No field vouches for a third party, such as a sponsor or an employer.
+- The game has a current date the player can see at the desk, so a field can be a date that **Regulations** check against it. Whether an expired **Document** is a kind of fault is #66.
+- An **Applicant** has a status, such as citizen of the home country or not, which decides which **Documents** apply to them. It is a field on a **Document**, so **Regulations** can read it. What the statuses are and mean in the world is #72.
+- An **Applicant** may submit a **Document** that no **Regulation** in force concerns. It never affects the **Verdict**; the player has to judge that it can be ignored. Which extras an **Applicant** can plausibly bring is #80.
 
 ## The Verdict
 
