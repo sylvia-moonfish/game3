@@ -25,7 +25,30 @@ Decided in #65. Which kinds exist and the fields of each are #79.
 
 - The **Regulations** always give each **Applicant** exactly one **Verdict**: accept or reject. No case is left to the player's discretion.
 - The **Verdict** has only those two outcomes. There is no conditional or partial acceptance.
-- The player's judgement may differ from the **Verdict**: the player can accept an **Applicant** the **Regulations** reject, or the reverse. What follows is #69.
+- The player's judgement may differ from the **Verdict**: the player can accept an **Applicant** the **Regulations** reject, or the reverse. What follows: [After a judgement](#after-a-judgement).
+
+## After a judgement
+
+Decided in #69.
+
+- Every acceptance goes to the **Registrar**, who checks it against the **Verdict**. Her check is always right.
+- Each check spends the same amount of the **Registrar**'s **Focus**, whatever its outcome.
+- **Focus** refills at the start of every day.
+- When **Focus** runs out, the **Inspection** part of the day ends. This is provisional until #70 decides the shape of a day's **Inspections**, along with how much **Focus** the **Registrar** has and whether it grows.
+
+What follows each judgement:
+
+| Judgement | **Verdict** | What follows |
+| --------- | ----------- | ------------ |
+| Accept    | Accept      | **Focus** is spent. The **Applicant** becomes a **Worker**. |
+| Accept    | Reject      | **Focus** is spent. The **Applicant** is rejected, and the **Registrar** tells the player every **Regulation** that failed. |
+| Reject    | Reject      | Nothing follows. |
+| Reject    | Accept      | A **Wrongful Rejection**. Nothing shows at the desk; it is recorded, and the player is penalised later. |
+
+- So a wrong acceptance never produces a **Worker**: only a **Wrongful Rejection** outlasts the desk.
+- When and how a **Wrongful Rejection** is penalised, and whether and when the player learns of it, are #87.
+- How the player gives a reason for a rejection is #86.
+- A story route in which the player and the **Registrar** set aside a **Regulation** is #88.
 
 ## Regulations over time
 

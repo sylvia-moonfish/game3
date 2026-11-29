@@ -20,6 +20,11 @@ The player character: the person running the **Labour Agency**'s office in the a
 _Avoid_: Office Chief, Agency Director, agent, overseer
 _Korean_: 사무소장
 
+**Registrar**:
+The **Labour Agency** staff member beside the **Branch Manager** at the desk, who checks each **Applicant** the player accepts against the **Verdict**. How the check plays: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Avoid_: Verifier, checker, assistant
+_Korean_: 기록원
+
 ### Organisations
 
 **Settlement Mission**:
@@ -52,6 +57,16 @@ _Korean_: 서류
 The outcome the **Regulations** give for an **Applicant**: accept or reject. It is separate from the player's judgement, which may differ from it.
 _Avoid_: correct answer, ruling
 _Korean_: 판정
+
+**Focus**:
+The **Registrar**'s capacity for checking accepted **Applicants** against the **Verdict**, which each check uses up. It is not magic. How it is spent and restored: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Avoid_: mana, magical resource, stamina; 마력 in Korean
+_Korean_: 집중력
+
+**Wrongful Rejection**:
+A rejection of an **Applicant** whose **Verdict** is accept. No one catches it at the desk; how it is penalised: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Avoid_: misjudgement, false rejection; 오판, 부당 거부 in Korean
+_Korean_: 부당한 거부
 
 **Gig**:
 A place in the town that a **Worker** can be assigned to.
