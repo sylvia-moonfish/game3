@@ -23,7 +23,7 @@ Every other issue an agent opens is an **intake issue**, labelled `needs-triage`
 An intake issue never moves to a `ready-*` label itself. After its grilling it closes one of two ways:
 
 - **Work to build**: `/to-spec` or `/to-tickets` opens the ready issues as sub-issues of the intake issue (or linked to it), and the intake issue closes with a comment pointing to them.
-- **A decision or a fact**: when a PR records the answer, its body says `Closes #<n>`, and GitHub closes the issue on merge. Otherwise the issue closes with a comment naming the doc or commit that records the answer.
+- **A decision or a fact**: when a PR records the answer, its body says `Closes #<n>`, and GitHub closes the issue on merge. Otherwise the issue closes with a comment naming the doc or commit that records the answer. When the grilling moves part of the question to a new issue, that new issue becomes a blocker of every issue the old one blocks (see **Blocking** in [issue-tracker.md](issue-tracker.md)), so they stay blocked once the old one closes.
 
 An intake issue whose sub-issues are intake issues is an **intake parent**, such as one loop broken into questions. Grill its open sub-issues, one per session; it is never a final check. When the user asks, `/to-spec` runs on the intake parent and links the spec to it rather than adding it as a sub-issue, so the intake questions stay apart from the ready work. The intake parent then closes as **Work to build** above.
 
