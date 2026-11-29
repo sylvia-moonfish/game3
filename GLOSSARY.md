@@ -38,6 +38,16 @@ _Korean_: 인력 사무소
 The document puzzle in which the player judges one **Applicant**, accepting or rejecting them.
 _Korean_: 심사
 
+**Regulation**:
+A condition, set by the home country, that an **Applicant**'s documents must meet for the **Applicant** to be accepted. How **Regulations** decide acceptance: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Avoid_: rule, requirement, criterion
+_Korean_: 규정
+
+**Verdict**:
+The outcome the **Regulations** give for an **Applicant**: accept or reject. It is separate from the player's judgement, which may differ from it.
+_Avoid_: correct answer, ruling
+_Korean_: 판정
+
 **Gig**:
 A place in the town that a **Worker** can be assigned to.
 _Avoid_: Workplace
