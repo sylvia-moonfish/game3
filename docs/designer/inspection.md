@@ -34,7 +34,7 @@ Decided in #69.
 - Every acceptance goes to the **Registrar**, who checks it against the **Verdict**. Her check is always right.
 - Each check spends the same amount of the **Registrar**'s **Focus**, whatever its outcome.
 - **Focus** refills at the start of every day.
-- When **Focus** runs out, the **Inspection** part of the day ends. This is provisional until #70 decides the shape of a day's **Inspections**, along with how much **Focus** the **Registrar** has and whether it grows.
+- When **Focus** runs out, the **Inspection** part of the day ends ([A day's Inspections](#a-days-inspections)).
 
 What follows each judgement:
 
@@ -45,10 +45,33 @@ What follows each judgement:
 | Reject    | Reject      | Nothing follows. |
 | Reject    | Accept      | A **Wrongful Rejection**. Nothing shows at the desk; it is recorded, and the player is penalised later. |
 
+An **Applicant** whose **Patience** runs out leaves, and that counts as a rejection: a **Wrongful Rejection** if their **Verdict** is accept, nothing if it is reject ([Patience](#patience)).
+
 - So a wrong acceptance never produces a **Worker**: only a **Wrongful Rejection** outlasts the desk.
 - When and how a **Wrongful Rejection** is penalised, and whether and when the player learns of it, are #87.
 - How the player gives a reason for a rejection is #86.
 - A story route in which the player and the **Registrar** set aside a **Regulation** is #88.
+
+## A day's Inspections
+
+Decided in #70.
+
+- Each day brings a fixed number of **Applicants**, set at the start of the day. The desk shows how many are still waiting.
+- The **Inspection** part of the day ends when the **Registrar**'s **Focus** runs out or no **Applicants** are left, whichever comes first. The player cannot end it earlier.
+- There is no quota of **Workers**. **Focus** alone caps them: a day gives at most its **Focus** minus its wrong acceptances.
+- The line is usually longer than **Focus** can cover, so a wrong acceptance spends a check a correct one could have used. **Applicants** still waiting when **Focus** runs out leave unjudged: no **Wrongful Rejection**, no penalty.
+- There is no time limit on the day or on **Inspection** as a whole. The only clock is each **Applicant**'s **Patience**.
+- **Focus** is a whole number of checks. How much **Focus** and how many **Applicants** a day has are balance, left to the spec and playtesting.
+- Both are the same every day for now. Whether they change over the game is part of the difficulty curve, in #83.
+
+### Patience
+
+- Each **Applicant** brings their own **Patience**. How it varies between **Applicants** is #71.
+- **Patience** drains from when the **Applicant** hands over their **Documents** until the player judges them. The **Registrar**'s check does not run against it.
+- When it runs out, the **Applicant** leaves, and that counts as a rejection ([After a judgement](#after-a-judgement)). So waiting out a hard case is no safer than rejecting it.
+- The player can always read how much **Patience** is left. How it is shown is presentation, out of scope here.
+- Nothing restores or pauses **Patience** for now. Whether a desk tool can is #67.
+- **Patience** is left out of the smallest playable **Inspection** (#63), and added once the core loop plays.
 
 ## Regulations over time
 
@@ -58,7 +81,7 @@ Decided in #68.
 - A change takes effect only between days. The set in force stays the same for the whole day, so every **Inspection** that day uses the same **Regulations**.
 - The player can always see every **Regulation** in force, and is shown each change when it takes effect. How they are presented is #67.
 - What causes a change (the passing days, the player's choices, the main story's progress), whether the run of days is finite, and the shape of the difficulty curve are #83.
-- Other ways **Inspection** gets harder belong to their own questions: faults in #66, a day's **Applicants** in #70, **Documents** in #79 and #80.
+- Other ways **Inspection** gets harder belong to their own questions: faults in #66, **Documents** in #79 and #80. A day's **Focus** and line length: [A day's Inspections](#a-days-inspections).
 
 ## Open
 

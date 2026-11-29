@@ -13,6 +13,7 @@ Each day starts over. Loops that carry state across days are not designed yet; t
 ## Inspections
 
 - A person goes through at most one **Inspection** a day. A rejected **Applicant** does not come back the same day.
+- How many **Applicants** a day brings and what ends the day's **Inspections**: [inspection.md](inspection.md#a-days-inspections). Decided in #70.
 - The **Regulations** in force are the same for every **Inspection** in a day; they change only between days. Decided in #68; how they change: [inspection.md](inspection.md#regulations-over-time).
 - Each **Inspection** treats the **Applicant** as someone the **Labour Agency** has never seen: earlier **Inspections** play no part in it. Most **Applicants** are procedurally generated, so few come back.
 
