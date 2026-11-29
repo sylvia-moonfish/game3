@@ -21,4 +21,5 @@ Korean is the game's source language ([ADR-0003](../adr/0003-korean-is-the-sourc
 
 ## Index
 
+- [applicant-dialogue.md](applicant-dialogue.md): 심사 중 지원자가 하는 대사와 사무소장의 대답. 지원자 대사를 쓰거나 책상 앞 연출을 다루기 전에 읽는다.
 - [title-and-premise.md](title-and-premise.md): 게임 타이틀과 지금까지 정한 전제. 세계, 개척단, 인력 사무소, 플레이어의 처지를 다루기 전에 읽는다.
