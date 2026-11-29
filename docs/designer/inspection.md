@@ -27,6 +27,16 @@ Decided in #65. Which kinds exist and the fields of each are #79.
 - The **Verdict** has only those two outcomes. There is no conditional or partial acceptance.
 - The player's judgement may differ from the **Verdict**: the player can accept an **Applicant** the **Regulations** reject, or the reverse. What follows is #69.
 
+## Regulations over time
+
+Decided in #68.
+
+- The set of **Regulations** in force changes over the game. A change can add a **Regulation**, remove one, or alter one, such as changing a constraint's value or adding a condition to it.
+- A change takes effect only between days. The set in force stays the same for the whole day, so every **Inspection** that day uses the same **Regulations**.
+- The player can always see every **Regulation** in force, and is shown each change when it takes effect. How they are presented is #67.
+- What causes a change (the passing days, the player's choices, the main story's progress), whether the run of days is finite, and the shape of the difficulty curve are #83.
+- Other ways **Inspection** gets harder belong to their own questions: faults in #66, a day's **Applicants** in #70, **Documents** in #79 and #80.
+
 ## Open
 
 - Whether **Regulations** may later judge more than the documents, such as the **Applicant** at the desk or a record of what they said. Left out for now to keep **Inspection** light beside town management; decided when that extension is designed, in #77.
