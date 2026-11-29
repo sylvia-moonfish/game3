@@ -28,6 +28,18 @@ Then read that role's brief, plus the shared layer as [domain.md](domain.md) des
 - **Test for ownership**: a fact belongs to the role that would have to change the doc if the fact were wrong. For a quest, the designer owns objectives, branching and rewards; the writer owns its fiction and words; the developer owns how it is built.
 - **Shipped in-game text** lives with the game's data files. The writer compartment holds drafts and reference material.
 
+## Building the game
+
+The user has design and story documents of their own. They are input to a grilling, not decisions: only what the user confirms in the grilling goes into a compartment or the shared layer, and where the two differ the grilling wins.
+
+Every piece of the game goes through the same steps, one topic at a time:
+
+1. A grilling of one intake issue by the role that owns it (designer, writer, or both in separate sessions).
+2. One PR that records the outcome in the glossary and the owning compartment. Anything outside the topic becomes a new intake issue.
+3. `/to-spec`, then `/to-tickets`, which open the `ready-*` issues.
+4. A developer session builds them.
+5. The user plays the result, and the feedback feeds the next grilling.
+
 ## Handoffs
 
 Issues are each role's queue: a session finds its work with `gh issue list --label role:<role>`. Anything a later session has to pick up goes there, labelled for the role that owns it (see [triage-labels.md](triage-labels.md)).
