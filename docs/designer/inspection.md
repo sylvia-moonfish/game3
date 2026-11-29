@@ -66,12 +66,45 @@ Decided in #70.
 
 ### Patience
 
-- Each **Applicant** brings their own **Patience**. How it varies between **Applicants** is #71.
-- **Patience** drains from when the **Applicant** hands over their **Documents** until the player judges them. The **Registrar**'s check does not run against it.
+- Each **Applicant** brings their own **Patience**, drawn from a range their temperament sets ([Generated Applicants](#generated-applicants)).
+- **Patience** drains from when the **Applicant** hands over their **Documents** until the player judges them, at the same rate for every **Applicant**. The **Registrar**'s check does not run against it.
 - When it runs out, the **Applicant** leaves, and that counts as a rejection ([After a judgement](#after-a-judgement)). So waiting out a hard case is no safer than rejecting it.
 - The player can always read how much **Patience** is left. How it is shown is presentation, out of scope here.
 - Nothing restores or pauses **Patience** for now. Whether a desk tool can is #67.
 - **Patience** is left out of the smallest playable **Inspection** (#63), and added once the core loop plays.
+
+## Generated Applicants
+
+Decided in #71. People who are not procedurally generated are #24.
+
+### A person behind the Documents
+
+- Each generated **Applicant** is a person with a set of true facts, such as their name, species and status. Their **Documents** are made from those facts, and show them except where a fault makes a **Document** differ. The kinds of fault, and whether one can change the true facts themselves (a forged **Document**, say), are #66.
+- "Species" is a working name, as "identity **Document**" is. What the world calls it, and whether it gets a glossary term, are the writer's, in #93.
+
+### What varies
+
+- **Species**: each **Applicant** has exactly one. It is a true fact that a **Document** can show, so **Regulations** can read it. Which **Document** shows it is #79; which species exist is #93.
+- **Name**: a true fact, drawn from a list for the **Applicant**'s species (#93), and shown on **Documents** like any other fact.
+- **Status** and the other facts on their **Documents**: what they are is #79 and #72.
+- **Temperament**: one of a few levels from impatient to patient, drawn at random. Their species skews the odds, so the lore that a species is impatient shows in its **Applicants**; other true facts may skew it later. It is a true fact that no **Document** shows, and the player sees it only through the **Applicant**, never as a label.
+- **Patience**: drawn at random from a range set by their temperament.
+- **Looks**: follow species and temperament, and carry nothing else. How portraits are built is the developer's and the art's.
+- What an **Applicant** says follows their temperament; the rest is #73.
+
+Which temperament levels exist and each species' odds come from the writer's lore (#93), turned into numbers by the spec. The **Patience** differences between temperaments stay a tendency the player can notice but never has to plan around: they present the lore, they do not add play.
+
+### What never varies
+
+- No trait outside the **Documents**, such as looks, temperament, speech or **Patience**, hints at the **Verdict**: each is drawn without regard to it. #77 may revisit this.
+- Every **Applicant** has exactly one species and brings at least one **Document**. Which **Documents** is #79; extras are #80.
+- **Patience** drains at the same rate for all; only its starting amount differs.
+- A generated **Applicant** lasts one day. No generated person comes back on a later day; anyone who recurs is one of #24's.
+- Generated **Applicants** carry no work-related traits, such as skills, strength or a trade. **Inspection** does not check suitability for work; what a **Worker** brings to a **Gig** is #94.
+
+### The mix of Verdicts
+
+- The game sets a target share of reject **Verdicts** for each day's line, rather than leaving it to chance. Its value is balance, left to the spec; how it changes over the game is #83.
 
 ## Regulations over time
 
