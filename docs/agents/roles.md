@@ -23,7 +23,7 @@ Then read that role's brief, plus the shared layer as [domain.md](domain.md) des
 ## Reading and writing
 
 - **Write** only in your own compartment and the shared layer.
-- **Record what the user stated.** A decision goes into a doc only in the form the user gave it. When you infer an answer from another answer (a chosen word implying a fact about the world, say), ask it as a question first, then record the reply. The decisions in a `ready-*` issue count as user-stated: only `/to-spec` and `/to-tickets` open those issues, from the user's grilling ([triage-labels.md](triage-labels.md#who-opens-ready-issues)). English game text in one is the exception: it counts only where the issue marks it as the user's wording ([conventions.md](../developer/conventions.md#translation)).
+- **Record what the user stated.** A decision goes into a doc only in the form the user gave it. Where the user's reply replaced or narrowed your recommendation, only the reply is recorded. When you infer an answer from another answer (a chosen word implying a fact about the world, say), ask it as a question first, then record the reply. The decisions in a `ready-*` issue count as user-stated: only `/to-spec` and `/to-tickets` open those issues, from the user's grilling ([triage-labels.md](triage-labels.md#who-opens-ready-issues)). English game text in one is the exception: it counts only where the issue marks it as the user's wording ([conventions.md](../developer/conventions.md#translation)).
 - **Read** your own compartment by default. Read another compartment when the task crosses into what that role owns.
 - **Test for ownership**: a fact belongs to the role that would have to change the doc if the fact were wrong. For a quest, the designer owns objectives, branching and rewards; the writer owns its fiction and words; the developer owns how it is built.
 - **Shipped in-game text** lives with the game's data files. The writer compartment holds drafts and reference material.
@@ -35,10 +35,20 @@ The user has design and story documents of their own. They are input to a grilli
 Every piece of the game goes through the same steps, one topic at a time:
 
 1. A grilling of one intake issue by the role that owns it (designer, writer, or both in separate sessions).
-2. One PR that records the outcome in the glossary and the owning compartment. Anything outside the topic becomes a new intake issue.
+2. One PR that records the outcome in the glossary and the owning compartment. Anything outside the topic becomes a new intake issue. Close the grilling first ([Closing a grilling](#closing-a-grilling)).
 3. `/to-spec`, then `/to-tickets`, which open the `ready-*` issues.
 4. A developer session builds them.
 5. The user plays the result, and the feedback feeds the next grilling.
+
+### Closing a grilling
+
+Once the user confirms the summary, and before writing the PR:
+
+1. List every question the grilling left open, and every line in another compartment that the decisions now contradict or should point to.
+2. Settle each item on the list as [Handoffs](#handoffs) says: a new intake issue (one topic each), or a comment on an open one. Make each new issue a sub-issue of the intake parent where [triage-labels.md](triage-labels.md#who-opens-ready-issues) says so.
+3. Write the docs from the confirmed summary, linking those issues.
+
+Done when every item on the list names an issue.
 
 ## Handoffs
 
