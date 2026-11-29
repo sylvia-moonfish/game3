@@ -17,4 +17,4 @@ Read this before designing anything the player judges at the desk: documents, fa
 
 ## Open
 
-- Whether **Regulations** may later judge more than the documents, such as the **Applicant** at the desk or a record of what they said. Left out for now to keep **Inspection** light beside town management; decided when that extension is designed.
+- Whether **Regulations** may later judge more than the documents, such as the **Applicant** at the desk or a record of what they said. Left out for now to keep **Inspection** light beside town management; decided when that extension is designed, in #77.
