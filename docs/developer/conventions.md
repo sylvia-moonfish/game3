@@ -63,7 +63,7 @@ Translations are monolingual gettext PO files with Korean as the source ([ADR-00
 
 - **File location**: each feature's `content/` folder holds its `ko.po`, `en.po` and so on. Text that belongs to no feature goes under `shared/` in the same way.
 - **Keys** are lowercase ASCII, separated by dots, starting with the folder name: the feature name, or `shared` (e.g. `inspection.stamp.approve`). Each named thing in the story uses the romanized spelling the writer records (e.g. `story.harin.greeting`).
-- **Korean is edited only in the repo**, never in Weblate.
+- **Korean is edited in the repo or in Weblate**, one after the other: see [weblate.md](weblate.md#editing-korean).
 - **The game's name is the key `shared.title`**: Godot translates the project name for the window title. Never put a literal name back in the project name. The custom user directory pins the save folder to the codename (`%APPDATA%\Noera`), because Godot names that folder after the raw project name.
 - **The Windows exe's Product name and File description are the English title in every locale**, as the Windows Desktop export preset sets them. Programs in Korea commonly carry an English name outside the program, and the exe holds only one string per field.
 - **A translated line goes in non-fuzzy only once the user has reviewed it** in chat, a PR or Weblate. This holds in any language, whoever wrote the line. Until then it is committed with `#, fuzzy` ([ADR-0004](../adr/0004-monolingual-po-with-korean-source.md)). English the user writes in chat counts as reviewed, and so does English a `ready-*` issue marks as the user's wording. Any other English an agent drafts is unreviewed until the user reviews it.

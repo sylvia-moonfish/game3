@@ -1,6 +1,6 @@
 # Weblate
 
-Weblate is where the writer reviews English game text. It runs on the user's PC: Docker in the WSL distro `Ubuntu-24.04`, from the compose folder `~/weblate-docker`, at `http://localhost:8080`. Why it's set up this way is in #16. How translation files work is in [conventions.md](conventions.md#translation) and [ADR-0004](../adr/0004-monolingual-po-with-korean-source.md).
+Weblate is where the user reviews translations in every language and makes small Korean edits. It runs on the user's PC: Docker in the WSL distro `Ubuntu-24.04`, from the compose folder `~/weblate-docker`, at `http://localhost:8080`. Why it's set up this way is in #16. How translation files work is in [conventions.md](conventions.md#translation) and [ADR-0004](../adr/0004-monolingual-po-with-korean-source.md).
 
 Weblate pulls `main` over public HTTPS and sends changes back as pull requests from the `noera-weblate` bot account's fork. It has no write access to `noera`. The bot's token lives only in the compose override. Weblate uses the token for GitHub's API (the fork and the PR) but pushes to the fork over SSH, so the bot account also holds Weblate's public SSH key (`/app/data/ssh/id_ed25519.pub` in the container). A push that fails with "Permission denied (publickey)" means that key is missing from the bot account.
 
@@ -13,9 +13,9 @@ Weblate pulls `main` over public HTTPS and sends changes back as pull requests f
 
 ## Before working: Update
 
-Weblate never pulls on a schedule, and it can't receive GitHub webhooks. Press **Update** on the `noera` project before reviewing, so the review runs against the latest `main`.
+Weblate never pulls on a schedule, and it can't receive GitHub webhooks. Press **Update** on the `noera` project before reviewing or editing, so the work runs against the latest `main`.
 
-**Review from a personal account, not `admin`.** Weblate commits under the account that made the change, so give that account the reviewer's git name and email. Also set its commit email to that address and its commit name to public: by default Weblate commits under a private placeholder address. Add the account to the `noera` project's **VCS** team (role "Manage repository"), or it can't press Update or Commit. `admin` is only for setup.
+**Review from a personal account, not `admin`.** Weblate commits under the account that made the change, so give that account the reviewer's git name and email. Also set its commit email to that address and its commit name to public: by default Weblate commits under a private placeholder address. Add the account to the `noera` project's **VCS** team (role "Manage repository"), or it can't press Update or Commit. Editing Korean needs no other team: the built-in **Users** team's "Power user" role allows it while the `noera` project is Public. `admin` is only for setup.
 
 ## After working: Commit
 
@@ -24,6 +24,15 @@ Press **Commit** on the `noera` project at the end of each review session. "Push
 **CI on a Weblate PR may wait for approval.** GitHub holds workflows from a first-time contributor's fork until the repo owner presses **Approve and run workflows** on the PR. Approve only after reading the diff.
 
 **Merge a Weblate PR only with a merge commit.** After a squash or rebase, Weblate doesn't recognise the commits on `main` as its own. The repo settings allow only merge commits.
+
+## Editing Korean
+
+Korean is edited in the repo or in Weblate, one after the other, never both at once ([ADR-0004](../adr/0004-monolingual-po-with-korean-source.md)). Weblate edits only the text of existing keys: keys are added and deleted in the repo.
+
+- **Press Update before a Korean edit in Weblate.**
+- **A Weblate Korean edit is finished once its Commit pull request is merged into `main`.** Only then may a repo edit of Korean start.
+- **After a repo Korean edit's pull request is merged, press Update before the next Weblate edit**, or Weblate's next pull conflicts with it.
+- **When an edit changes a line's meaning, mark that line's translations "Needs editing" (편집 필요) by hand.**
 
 ## Adding a component
 
@@ -37,7 +46,8 @@ Each folder with text is one component in the `noera` project, named and slugged
   ```
 
   The script holds the component settings. The `shared` component owns the repository. Every other component links to it through `weblate://noera/shared`, so all components share one checkout.
-- **Check it after creating it**, once Weblate has loaded it, by running the same command with `WEBLATE_ACTION=check` and no folder. It reads back every component against those settings, including that Korean is read-only and that English entries that aren't fuzzy are Translated. Its last line is `CHECK PASSED` or `CHECK FAILED`; the shell's exit code doesn't reflect it. Put the output in the PR.
+- **Check it after creating it**, once Weblate has loaded it, by running the same command with `WEBLATE_ACTION=check` and no folder. It reads back every component against those settings, including that Korean is editable, that key management (adding or deleting keys in Weblate) is off, and that English entries that aren't fuzzy are Translated. Its last line is `CHECK PASSED` or `CHECK FAILED`; the shell's exit code doesn't reflect it. Put the output in the PR.
+- **After changing the settings in the script, apply them** to every existing component by running the same command with `WEBLATE_ACTION=update` and no folder. Weblate reloads a changed component in the background, so run `check` once that's done, and put its output in the PR.
 
 ## Scripting Weblate
 

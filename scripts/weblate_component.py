@@ -1,9 +1,11 @@
-"""Create or check the Weblate components for the game's text folders.
+"""Create, update or check the Weblate components for the game's text folders.
 
 See docs/developer/weblate.md. Runs inside Weblate's Django shell, not on its
 own. In WSL, from the Weblate compose folder:
 
   docker compose exec -T -e WEBLATE_ACTION=create -e WEBLATE_FOLDER=<folder> \
+      weblate weblate shell < <checkout>/scripts/weblate_component.py
+  docker compose exec -T -e WEBLATE_ACTION=update \
       weblate weblate shell < <checkout>/scripts/weblate_component.py
   docker compose exec -T -e WEBLATE_ACTION=check \
       weblate weblate shell < <checkout>/scripts/weblate_component.py
@@ -11,6 +13,10 @@ own. In WSL, from the Weblate compose folder:
 create: makes the component for <folder> (`shared` or a feature name), named
 and slugged after it. The `shared` component owns the repository and must
 exist first; every other component links to it.
+
+update: applies the current settings to every existing component in the
+project and prints one line per changed field, or "up to date". Weblate reloads a changed
+component's translations in the background, so run check once that is done.
 
 check: reads back every component in the project and prints one line per
 problem, then "CHECK PASSED" or "CHECK FAILED". The shell's exit code doesn't
@@ -33,7 +39,7 @@ LANGUAGES = {"ko", "en"}
 
 
 def settings(folder: str) -> dict:
-    """The component settings for one text folder; create and check share them."""
+    """The component settings for one text folder; every action shares them."""
     if folder == REPO_OWNER_COMPONENT:
         path = "shared"
         # Pushes to the noera-weblate fork and opens a PR against main
@@ -55,7 +61,9 @@ def settings(folder: str) -> dict:
         "filemask": f"{path}/content/*.po",
         "template": f"{path}/content/ko.po",
         "file_format": "po-mono",
-        "edit_template": False,
+        # Korean, the base file, is editable; adding and deleting keys is not.
+        "edit_template": True,
+        "manage_units": False,
         "merge_style": "rebase",
         # Weblate's "no line wrapping"; it replaced the gettext customize add-on.
         "file_format_params": {"po_line_wrap": -1},
@@ -80,12 +88,20 @@ def create(folder: str) -> None:
     print(f"Created {PROJECT}/{folder}; Weblate loads its translations in the background")
 
 
+def drift(component: Component) -> list[tuple[str, object, object]]:
+    """(field, have, want) for each setting that differs from settings()."""
+    return [
+        (field, getattr(component, field), want)
+        for field, want in settings(component.slug).items()
+        if getattr(component, field) != want
+    ]
+
+
 def problems(component: Component) -> list[str]:
-    found = []
-    for field, want in settings(component.slug).items():
-        have = getattr(component, field)
-        if have != want:
-            found.append(f"{field} is {have!r}, expected {want!r}")
+    found = [
+        f"{field} is {have!r}, expected {want!r}"
+        for field, have, want in drift(component)
+    ]
     if component.slug == REPO_OWNER_COMPONENT and not CreateMergeRequest.get_value(
         component.vcs_params
     ):
@@ -96,13 +112,13 @@ def problems(component: Component) -> list[str]:
     translations = {t.language.code: t for t in component.translation_set.all()}
     if set(translations) != LANGUAGES:
         found.append(f"languages are {sorted(translations)}, expected {sorted(LANGUAGES)}")
-    if "ko" in translations and not all(
+    if "ko" in translations and any(
         u.readonly for u in translations["ko"].unit_set.all()
     ):
-        found.append("Korean can be edited")
+        found.append("Korean has read-only lines")
 
     # Every English entry the repo has as non-fuzzy and non-empty must show
-    # as Translated; fuzzy and empty ones wait for the writer.
+    # as Translated; fuzzy and empty ones wait for the user's review.
     if "en" in translations:
         en = translations["en"]
         states = {u.context: u.state for u in en.unit_set.all()}
@@ -124,14 +140,33 @@ def problems(component: Component) -> list[str]:
     return found
 
 
+def components():
+    return Component.objects.filter(project__slug=PROJECT).exclude(is_glossary=True)
+
+
+def update() -> None:
+    if not components().exists():
+        raise SystemExit(f"No components in {PROJECT}")
+    for component in components():
+        changed = drift(component)
+        if not changed:
+            print(f"{component.slug}: up to date")
+            continue
+        for field, _, want in changed:
+            setattr(component, field, want)
+        component.full_clean()
+        # save(), not a queryset update: only save() reloads the translations
+        # for the new settings.
+        component.save()
+        for field, have, want in changed:
+            print(f"{component.slug}: {field} {have!r} -> {want!r}")
+
+
 def check() -> None:
-    components = Component.objects.filter(project__slug=PROJECT).exclude(
-        is_glossary=True
-    )
-    failed = not components.exists()
+    failed = not components().exists()
     if failed:
         print(f"No components in {PROJECT}")
-    for component in components:
+    for component in components():
         alerts = sorted(component.alert_set.values_list("name", flat=True))
         print(f"{component.slug}: alerts {alerts}")
         for problem in problems(component):
@@ -143,7 +178,9 @@ def check() -> None:
 action = os.environ["WEBLATE_ACTION"]
 if action == "create":
     create(os.environ["WEBLATE_FOLDER"])
+elif action == "update":
+    update()
 elif action == "check":
     check()
 else:
-    raise SystemExit(f"Unknown WEBLATE_ACTION {action!r}: use create or check")
+    raise SystemExit(f"Unknown WEBLATE_ACTION {action!r}: use create, update or check")
