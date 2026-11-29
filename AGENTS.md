@@ -8,6 +8,8 @@ Before any git work, run `git fetch --prune`. The user merges PRs and deletes th
 
 Name a branch `<prefix>/<topic>`, where the prefix is your session role (`dev/`, `design/`, `writer/`), or `chore/` for retros and agent setup.
 
+Write every PR body with the `pr` skill.
+
 ## Agent skills
 
 ### Issue tracker

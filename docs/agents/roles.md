@@ -50,6 +50,8 @@ Both kinds of issue below are intake issues: label them `needs-triage`, never `r
 - **Your own open questions**: before a session ends with questions still open, open an issue for your own role that lists them.
 - **A question that waits on another open issue** gets its own intake issue, blocked by that issue. Added to an issue that can be grilled sooner, it either holds that issue back or leaves it closing with the question still open.
 
+A question that already belongs to an open intake issue needs no new one: comment on that issue with what it inherits from your work and the doc that records it.
+
 ## When docs disagree
 
 Precedence, highest first:
