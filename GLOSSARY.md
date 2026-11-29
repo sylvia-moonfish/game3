@@ -43,6 +43,11 @@ A condition, set by the home country, that an **Applicant**'s documents must mee
 _Avoid_: rule, requirement, criterion
 _Korean_: 규정
 
+**Document**:
+A paper an **Applicant** submits at **Inspection**, showing facts that **Regulations** can judge. Every **Document** is of one kind from a fixed set, and every **Document** of a kind shows the same fields. The kinds: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Avoid_: papers, record, credential; 문서 in Korean
+_Korean_: 서류
+
 **Verdict**:
 The outcome the **Regulations** give for an **Applicant**: accept or reject. It is separate from the player's judgement, which may differ from it.
 _Avoid_: correct answer, ruling
