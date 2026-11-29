@@ -7,7 +7,7 @@ Each day starts over. Loops that carry state across days are not designed yet; t
 ## Workers
 
 - Being a **Worker** lasts only the day the player accepted the **Applicant**. A **Worker** who comes back on a later day arrives as an **Applicant** and goes through a new **Inspection**.
-- Within the day, being a **Worker** is never re-checked or revoked. **Inspection** does the filtering; assigning **Workers** to **Gigs** is a separate loop.
+- Within the day, being a **Worker** is never re-checked or revoked. **Inspection** does the filtering; assigning **Workers** to **Gigs** is a separate loop. The **Registrar**'s check of an acceptance is part of **Inspection**: it comes before the **Applicant** becomes a **Worker** ([inspection.md](inspection.md#after-a-judgement)).
 - An assignment to a **Gig** lasts only that day. The next day brings new **Inspections** and new assignments.
 
 ## Inspections
