@@ -11,6 +11,7 @@ Korean is the game's source language ([ADR-0003](../adr/0003-korean-is-the-sourc
 - Talk with the user in the language they write in.
 - Write the docs in this compartment in Korean. Filenames, links and the `## Index` heading stay in English.
 - Use each glossary term's `_Korean_` word, never a synonym.
+- For a working name with no glossary entry (another role's placeholder, such as "species"), pick one Korean word, mark it as temporary in the doc with the issue that settles it, and tell the user which word you picked.
 - Give each new character, place or item one romanized spelling in its doc (for example 하린 → `harin`).
 - Issues, PRs and commit messages are in English, even from writer sessions.
 
