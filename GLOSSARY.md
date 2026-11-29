@@ -59,7 +59,7 @@ _Avoid_: correct answer, ruling
 _Korean_: 판정
 
 **Focus**:
-The **Registrar**'s capacity for checking accepted **Applicants** against the **Verdict**, which each check uses up. It is not magic. How it is spent and restored: [docs/designer/inspection.md](docs/designer/inspection.md).
+The **Registrar**'s capacity for checking accepted **Applicants** against the **Verdict**, which each check uses up. It is not magic. Since every **Worker** comes through a check, it also caps how many **Workers** a day can give. How it is spent and restored: [docs/designer/inspection.md](docs/designer/inspection.md).
 _Avoid_: mana, magical resource, stamina; 마력 in Korean
 _Korean_: 집중력
 
@@ -67,6 +67,10 @@ _Korean_: 집중력
 A rejection of an **Applicant** whose **Verdict** is accept. No one catches it at the desk; how it is penalised: [docs/designer/inspection.md](docs/designer/inspection.md).
 _Avoid_: misjudgement, false rejection; 오판, 부당 거부 in Korean
 _Korean_: 부당한 거부
+
+**Patience**:
+How long an **Applicant** at the desk will wait for the player's judgement before leaving. Each **Applicant** has their own. What happens when it runs out: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Korean_: 인내심
 
 **Gig**:
 A place in the town that a **Worker** can be assigned to.
