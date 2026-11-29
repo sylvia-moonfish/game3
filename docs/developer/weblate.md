@@ -51,6 +51,7 @@ Each folder with text is one component in the `noera` project, named and slugged
 
 ## Scripting Weblate
 
+- **An agent session runs these through the `weblate-shell` skill** ([.claude/skills/weblate-shell](../../.claude/skills/weblate-shell/SKILL.md)). It covers the status check, the component script, Python snippets and source greps, without the quoting below.
 - **Weblate's behaviour and setting names are read in the installed source**, at `/app/venv/lib/python3.*/site-packages/weblate` in the `weblate` container, never recalled from memory or the online docs. Before work on an issue that names a Weblate setting or add-on, check that it exists there; settings move between versions.
 - **Pipe scripts in over stdin**: Python into `docker compose exec -T weblate weblate shell`, shell commands into `docker compose exec -T weblate bash`. Nested `bash -c` quoting through `wsl` and `docker` breaks.
 
