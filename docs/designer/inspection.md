@@ -12,14 +12,40 @@ Read this before designing anything the player judges at the desk: documents, fa
 
 ## Documents
 
-Decided in #65. Which kinds exist and the fields of each are #79.
+Decided in #65 and #79. The first version's **Documents**, statuses and fields are #103.
 
 - The kinds of **Document** form a fixed catalogue. Every **Document** of a kind shows the same fields.
 - This compartment names each kind by what it is for, such as "identity **Document**". Who issues it in the world, and its in-world name, are the writer's, in #72.
 - Every field is a fact about the **Applicant** (name, species…) or about the **Document** itself (date of issue, issuer, number). No field vouches for a third party, such as a sponsor or an employer.
 - The game has a current date the player can see at the desk, so a field can be a date that **Regulations** check against it. Whether an expired **Document** is a kind of fault is #66.
-- An **Applicant** has a status, such as citizen of the home country or not, which decides which **Documents** apply to them. It is a field on a **Document**, so **Regulations** can read it. What the statuses are and mean in the world is #72.
 - An **Applicant** may submit a **Document** that no **Regulation** in force concerns. It never affects the **Verdict**; the player has to judge that it can be ignored. Which extras an **Applicant** can plausibly bring is #80.
+
+### The kinds
+
+Decided in #79.
+
+- The catalogue grows: kinds are added as the game's content needs them, and the kinds below are a starting set, not the full one.
+- A kind can also first appear partway through a playthrough, following the difficulty curve. When and why is #83.
+- **Application**: the main **Document**, with which an **Applicant** asks for work. Every **Applicant** always brings one, so a missing application is never a fault. The **Applicant** fills it in themselves, so its fields are their claim, and it has no issuer, number or expiry of its own; the other kinds back the claim, and are checked against it.
+- **Status proof**: proves the **Applicant**'s status. Each status has its own kind of status proof.
+- **Eligibility Document**: proves the **Applicant** may take work from the **Labour Agency**. That is not the same as being allowed to work in the area: a **Settlement Mission** member may be allowed to work only on behalf of the mission, and someone outside the mission may still take work from the **Labour Agency**. An **Applicant** of any status can hold one; **Regulations** decide who must bring it, as part of the difficulty curve in #83.
+- The application has no work-related fields for now. If #94 adds some, no **Regulation** reads them, since **Inspection** does not check suitability for work. **Documents** that show what an **Applicant** can do, such as a guild or trade certificate, also wait for #94.
+
+### Status
+
+Decided in #65 and #79.
+
+- An **Applicant** has a status, such as citizen of the home country or not, which decides which **Documents** apply to them.
+- The application shows a status field, the **Applicant**'s claim. The kind of status proof they bring shows their actual status. A **Regulation** conditional on status reads the application's status field.
+- Statuses come from the lore: the writer works out which statuses exist in the world and what they mean (#102), and the design turns them into play, merging or dropping any the desk need not tell apart (#103).
+
+### The first version
+
+The user's starting plan, to be confirmed in #103 once the lore exists:
+
+- Three kinds: the application, a citizenship proof, and the eligibility **Document**.
+- Citizenship is the only status. The application's status field still shows, reading citizen, as a placeholder for later statuses.
+- The application shows basic identity information and the status field. The citizenship proof shows more detailed identity information, some of which, such as the name, can be cross-referenced with the application.
 
 ## The Verdict
 
@@ -84,9 +110,9 @@ Decided in #71. People who are not procedurally generated are #24.
 
 ### What varies
 
-- **Species**: each **Applicant** has exactly one. It is a true fact that a **Document** can show, so **Regulations** can read it. Which **Document** shows it is #79; which species exist is #93.
+- **Species**: each **Applicant** has exactly one. It is a true fact that a **Document** can show, so **Regulations** can read it. Which **Document** shows it is #103; which species exist is #93.
 - **Name**: a true fact, drawn from a list for the **Applicant**'s species (#93), and shown on **Documents** like any other fact.
-- **Status** and the other facts on their **Documents**: what they are is #79 and #72.
+- **Status** and the other facts on their **Documents**: see [Status](#status); which fields each kind shows is #103.
 - **Temperament**: one of a few levels from impatient to patient, drawn at random. Their species skews the odds, so the lore that a species is impatient shows in its **Applicants**; other true facts may skew it later. It is a true fact that no **Document** shows, and the player sees it only through the **Applicant**, never as a label.
 - **Patience**: drawn at random from a range set by their temperament.
 - **Looks**: follow species and temperament, and carry nothing else. How portraits are built is the developer's and the art's.
@@ -97,7 +123,7 @@ Which temperament levels exist and each species' odds come from the writer's lor
 ### What never varies
 
 - No trait outside the **Documents**, such as looks, temperament, speech or **Patience**, hints at the **Verdict**: each is drawn without regard to it. #77 may revisit this.
-- Every **Applicant** has exactly one species and brings at least one **Document**. Which **Documents** is #79; extras are #80.
+- Every **Applicant** has exactly one species and brings at least one **Document**. Every one brings an application ([The kinds](#the-kinds)); the rest is #103, and extras are #80.
 - **Patience** drains at the same rate for all; only its starting amount differs.
 - A generated **Applicant** lasts one day. No generated person comes back on a later day; anyone who recurs is one of #24's.
 - Generated **Applicants** carry no work-related traits, such as skills, strength or a trade. **Inspection** does not check suitability for work; what a **Worker** brings to a **Gig** is #94.
@@ -114,7 +140,7 @@ Decided in #68.
 - A change takes effect only between days. The set in force stays the same for the whole day, so every **Inspection** that day uses the same **Regulations**.
 - The player can always see every **Regulation** in force, and is shown each change when it takes effect. How they are presented is #67.
 - What causes a change (the passing days, the player's choices, the main story's progress), whether the run of days is finite, and the shape of the difficulty curve are #83.
-- Other ways **Inspection** gets harder belong to their own questions: faults in #66, **Documents** in #79 and #80. A day's **Focus** and line length: [A day's Inspections](#a-days-inspections).
+- Other ways **Inspection** gets harder belong to their own questions: faults in #66, **Documents** in [The kinds](#the-kinds), #103 and #80. A day's **Focus** and line length: [A day's Inspections](#a-days-inspections).
 
 ## Open
 
