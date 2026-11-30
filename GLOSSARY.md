@@ -64,7 +64,7 @@ _Avoid_: mana, magical resource, stamina; 마력 in Korean
 _Korean_: 집중력
 
 **Wrongful Rejection**:
-A rejection of an **Applicant** whose **Verdict** is accept. No one catches it at the desk; how it is penalised: [docs/designer/inspection.md](docs/designer/inspection.md).
+A rejection without a correct reason: either the **Applicant**'s **Verdict** is accept, or it is reject but the **Regulation** the player named as the reason holds. No one catches it at the desk; what counts as a correct reason, and how it is penalised: [docs/designer/inspection.md](docs/designer/inspection.md).
 _Avoid_: misjudgement, false rejection; 오판, 부당 거부 in Korean
 _Korean_: 부당한 거부
 
