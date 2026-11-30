@@ -12,7 +12,7 @@ branch=$(git branch --show-current)
 [ -n "$branch" ] || exit 0
 
 if [ -n "$(git config "branch.$branch.merge")" ] && ! git rev-parse --verify -q '@{u}' >/dev/null; then
-  echo "Session start: the upstream of $branch is gone (its PR was merged). Start new work on a fresh branch from origin/main before reading any doc, as AGENTS.md (Git) says."
+  echo "Session start: the upstream of $branch is gone (its PR was merged). Switch to an up-to-date origin/main before reading any doc, and create the new branch once your session role is known, as AGENTS.md (Git) says."
   exit 0
 fi
 

@@ -6,7 +6,7 @@ Every session works as one session role: `developer`, `designer`, or `writer`. B
 
 Before any git work, run `git fetch --prune`. The user merges PRs and deletes their branches on GitHub, so the local copy goes stale between sessions. When the current branch's upstream is gone after the fetch, start new work on a fresh branch from `origin/main`. A local branch that already has the new branch's name but no commits beyond `origin/main` is left over from an earlier session: reset it to `origin/main` and use it.
 
-Name a branch `<prefix>/<topic>`, where the prefix is your session role (`dev/`, `design/`, `writer/`), or `chore/` for retros and agent setup.
+Name a branch `<prefix>/<topic>`, where the prefix is your session role (`dev/`, `design/`, `writer/`), or `chore/` for retros and agent setup. An issue's `role:<role>` label gives the role.
 
 Write every PR body with the `pr` skill.
 
@@ -14,7 +14,7 @@ Write every PR body with the `pr` skill.
 
 ### Issue tracker
 
-Issues live in GitHub Issues on `sylvia-moonfish/noera`. Read, create or edit one with the commands in `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues on `sylvia-moonfish/noera`. Read an issue with `python scripts/read_issue.py <number>`; create or edit one with the commands in `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
