@@ -25,10 +25,10 @@ Decided in #65 and #79. The first version's **Documents**, statuses and fields a
 Decided in #79.
 
 - The catalogue grows: kinds are added as the game's content needs them, and the kinds below are a starting set, not the full one.
-- A kind can also first appear partway through a playthrough, following the difficulty curve. When and why is #83.
+- A kind can also first appear partway through a playthrough, following the difficulty curve. When and why is #106.
 - **Application**: the main **Document**, with which an **Applicant** asks for work. Every **Applicant** always brings one, so a missing application is never a fault. The **Applicant** fills it in themselves, so its fields are their claim, and it has no issuer, number or expiry of its own; the other kinds back the claim, and are checked against it.
 - **Status proof**: proves the **Applicant**'s status. Each status has its own kind of status proof.
-- **Eligibility Document**: proves the **Applicant** may take work from the **Labour Agency**. That is not the same as being allowed to work in the area: a **Settlement Mission** member may be allowed to work only on behalf of the mission, and someone outside the mission may still take work from the **Labour Agency**. An **Applicant** of any status can hold one; **Regulations** decide who must bring it, as part of the difficulty curve in #83.
+- **Eligibility Document**: proves the **Applicant** may take work from the **Labour Agency**. That is not the same as being allowed to work in the area: a **Settlement Mission** member may be allowed to work only on behalf of the mission, and someone outside the mission may still take work from the **Labour Agency**. An **Applicant** of any status can hold one; **Regulations** decide who must bring it, as part of the difficulty curve in #106.
 - The application has no work-related fields for now. If #94 adds some, no **Regulation** reads them, since **Inspection** does not check suitability for work. **Documents** that show what an **Applicant** can do, such as a guild or trade certificate, also wait for #94.
 
 ### Status
@@ -88,7 +88,7 @@ Decided in #70.
 - The line is usually longer than **Focus** can cover, so a wrong acceptance spends a check a correct one could have used. **Applicants** still waiting when **Focus** runs out leave unjudged: no **Wrongful Rejection**, no penalty.
 - There is no time limit on the day or on **Inspection** as a whole. The only clock is each **Applicant**'s **Patience**.
 - **Focus** is a whole number of checks. How much **Focus** and how many **Applicants** a day has are balance, left to the spec and playtesting.
-- Both are the same every day for now. Whether they change over the game is part of the difficulty curve, in #83.
+- Both are the same every day for now. Whether they change over the playthrough is part of the difficulty curve, in #106 ([playthrough.md](playthrough.md#difficulty-over-a-playthrough)).
 
 ### Patience
 
@@ -130,7 +130,7 @@ Which temperament levels exist and each species' odds come from the writer's lor
 
 ### The mix of Verdicts
 
-- The game sets a target share of reject **Verdicts** for each day's line, rather than leaving it to chance. Its value is balance, left to the spec; how it changes over the game is #83.
+- The game sets a target share of reject **Verdicts** for each day's line, rather than leaving it to chance. Its value is balance, left to the spec; how it changes over the playthrough is #106.
 
 ## Regulations over time
 
@@ -139,7 +139,7 @@ Decided in #68.
 - The set of **Regulations** in force changes over the game. A change can add a **Regulation**, remove one, or alter one, such as changing a constraint's value or adding a condition to it.
 - A change takes effect only between days. The set in force stays the same for the whole day, so every **Inspection** that day uses the same **Regulations**.
 - The player can always see every **Regulation** in force, and is shown each change when it takes effect. How they are presented is #67.
-- What causes a change (the passing days, the player's choices, the main story's progress), whether the run of days is finite, and the shape of the difficulty curve are #83.
+- The day count alone never causes a change: the set changes with the playthrough's progress, and a playthrough has no set number of days ([playthrough.md](playthrough.md)). What exactly causes a change, and the shape of the difficulty curve, are #106.
 - Other ways **Inspection** gets harder belong to their own questions: faults in #66, **Documents** in [The kinds](#the-kinds), #103 and #80. A day's **Focus** and line length: [A day's Inspections](#a-days-inspections).
 
 ## Open
