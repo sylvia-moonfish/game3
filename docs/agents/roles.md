@@ -42,11 +42,11 @@ Every piece of the game goes through the same steps, one topic at a time:
 
 ### Closing a grilling
 
-Once the user confirms the summary, and before writing the PR:
+Present the summary on its own, once the last round is answered, and wait for the user to confirm it. Once they do, and before writing the PR:
 
 1. List every question the grilling left open, and every line in another compartment that the decisions now contradict or should point to.
 2. Settle each item on the list as [Handoffs](#handoffs) says: a new intake issue (one topic each), or a comment on an open one. Make each new issue a sub-issue of the intake parent where [triage-labels.md](triage-labels.md#who-opens-ready-issues) says so.
-3. Write the docs from the confirmed summary, linking those issues.
+3. Write the docs from the confirmed summary, linking those issues. Every line you write traces to an item of the summary. A case the writing turns up that the summary does not cover goes to the user as a question before the PR opens.
 
 Done when every item on the list names an issue.
 
@@ -54,7 +54,7 @@ Done when every item on the list names an issue.
 
 Issues are each role's queue: a session finds its work with `gh issue list --label role:<role>`. Anything a later session has to pick up goes there, labelled for the role that owns it (see [triage-labels.md](triage-labels.md)).
 
-Both kinds of issue below are intake issues: label them `needs-triage`, never `ready-for-agent` or `ready-for-human`, and say where they came from (issue or PR). [triage-labels.md](triage-labels.md#who-opens-ready-issues) says why and how they close.
+Both kinds of issue below are intake issues: label them `needs-triage`, never `ready-for-agent` or `ready-for-human`, and say where they came from (issue or PR). [triage-labels.md](triage-labels.md#who-opens-ready-issues) says why and how they close. Word each question by what must be decided, without a mechanism it might take.
 
 - **Work for another role**: when your work leaves another role something to do (a gap or error in its doc, a decision it owns, follow-up work your change causes), open an issue for it and carry on. If it blocks the current task, tell the user as well. Describe the outcome the owning role must deliver: what the player sees, and when it is done. The owning role decides how it is built and checks how the engine behaves.
 - **Your own open questions**: before a session ends with questions still open, open an issue for your own role that lists them.
