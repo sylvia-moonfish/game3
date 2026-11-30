@@ -98,17 +98,29 @@ Decided in #70.
 - There is no quota of **Workers**. **Focus** alone caps them: a day gives at most its **Focus** minus its wrong acceptances.
 - The line is usually longer than **Focus** can cover, so a wrong acceptance spends a check a correct one could have used. **Applicants** still waiting when **Focus** runs out leave unjudged: no **Wrongful Rejection**, no penalty.
 - There is no time limit on the day or on **Inspection** as a whole. The only clock is each **Applicant**'s **Patience**.
+- An **Inspection** is one **Applicant**'s whole visit to the desk; its **Review** is the part between the handover and the judgement. Whether a day's run of **Inspections** gets a term of its own is #113.
 - **Focus** is a whole number of checks. How much **Focus** and how many **Applicants** a day has are balance, left to the spec and playtesting.
 - Both are the same every day for now. Whether they change over the playthrough is part of the difficulty curve, in #106 ([playthrough.md](playthrough.md#difficulty-over-a-playthrough)).
 
 ### Patience
 
 - Each **Applicant** brings their own **Patience**, drawn from a range their temperament sets ([Generated Applicants](#generated-applicants)).
-- **Patience** drains from when the **Applicant** hands over their **Documents** until the player judges them, at the same rate for every **Applicant**. The **Registrar**'s check does not run against it.
+- **Patience** drains only during the **Review**, at the same rate for every **Applicant**: from the handover of the **Documents** until the player hands them back or passes them to the **Registrar**, the action that gives the judgement. The greeting, the handover, the **Registrar**'s check and what follows the judgement do not run against it. Decided in #100.
+- Choosing a rejection's reason comes before the **Documents** are handed back, so **Patience** keeps draining while the player chooses.
 - When it runs out, the **Applicant** leaves, and that counts as a rejection with no reason, so always a **Wrongful Rejection** ([After a judgement](#after-a-judgement)). So waiting out a hard case is never safer than rejecting it.
-- The player can always read how much **Patience** is left. How it is shown is presentation, out of scope here.
 - Nothing restores or pauses **Patience** for now. Whether a desk tool can is #67.
 - **Patience** is left out of the smallest playable **Inspection** (#63), and added once the core loop plays.
+
+#### How Patience shows
+
+Decided in #100.
+
+- Nothing shows the exact amount of **Patience** left. The player always has a rough sense of it from the **Applicant**'s lines, poses and expressions, and not knowing exactly is part of the pressure.
+- **Patience** shows in a few steps, such as calm, restless and about to leave. Each step starts at a set share of that **Applicant**'s own **Patience**. How many steps there are and where they fall are balance, left to the spec.
+- The last step, about to leave, always shows before the **Applicant** leaves.
+- Poses and expressions always show the current step. Lines add to them, but the read never depends on them.
+- Each step after the first has exactly one waiting line, said once when the **Applicant** reaches it. The handover line opens the first step. There are no other waiting lines. The lines themselves are the writer's ([applicant-dialogue.md](../writer/applicant-dialogue.md), #98).
+- Every temperament uses the same poses and expressions at each step for now; an impatient **Applicant** only reaches each step sooner. Poses and expressions styled by temperament, for flavour or balance, are a placeholder for later. Waiting lines keep the voice #98 gives them, and **Looks** still follow species and temperament ([What varies](#what-varies)).
 
 ## Generated Applicants
 
