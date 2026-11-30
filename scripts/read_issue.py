@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Print everything a session needs from one issue, in one call.
 
-Run from inside the clone:  python scripts/read_issue.py <number>
+Run from inside the clone:  python scripts/read_issue.py [--brief] <number>
 Needs the gh CLI. Standard library only.
 
 Prints the issue's title, state, labels and body, its comments, the issues
 blocking it and the ones it blocks, its sub-issues, and its parent with the
-parent's sub-issues (its siblings). docs/agents/issue-tracker.md says how to
-work the result.
+parent's sub-issues (its siblings). --brief names the parent but leaves out
+the siblings, for an issue read only as background.
+docs/agents/issue-tracker.md says how to work the result.
 """
 
 import json
@@ -43,9 +44,13 @@ def sub_issues(number):
 
 
 def main():
-    if len(sys.argv) != 2 or not sys.argv[1].lstrip("#").isdigit():
-        sys.exit("usage: python scripts/read_issue.py <number>")
-    number = sys.argv[1].lstrip("#")
+    args = sys.argv[1:]
+    brief = "--brief" in args
+    if brief:
+        args.remove("--brief")
+    if len(args) != 1 or not args[0].lstrip("#").isdigit():
+        sys.exit("usage: python scripts/read_issue.py [--brief] <number>")
+    number = args[0].lstrip("#")
 
     issue = gh_json(
         "issue", "view", number, "--json",
@@ -77,8 +82,9 @@ def main():
     out += ["", "## Parent"]
     if parent:
         out.append(f"  #{parent['number']} {parent['state']} {parent['title']}")
-        siblings = [s for s in sub_issues(parent["number"]) if str(s["number"]) != number]
-        out += ["", "## Siblings"] + issue_lines(siblings)
+        if not brief:
+            siblings = [s for s in sub_issues(parent["number"]) if str(s["number"]) != number]
+            out += ["", "## Siblings"] + issue_lines(siblings)
     else:
         out.append("  (none)")
 
