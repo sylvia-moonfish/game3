@@ -68,15 +68,26 @@ What follows each judgement:
 | --------- | ----------- | ------------ |
 | Accept    | Accept      | **Focus** is spent. The **Applicant** becomes a **Worker**. |
 | Accept    | Reject      | **Focus** is spent. The **Applicant** is rejected, and the **Registrar** tells the player every **Regulation** that failed. |
-| Reject    | Reject      | Nothing follows. |
-| Reject    | Accept      | A **Wrongful Rejection**. Nothing shows at the desk; it is recorded, and the player is penalised later. |
+| Reject, correct reason | Reject | Nothing follows. |
+| Reject, wrong reason   | Reject | A **Wrongful Rejection**. Nothing shows at the desk; it is recorded, and the player is penalised later. |
+| Reject, any reason     | Accept | A **Wrongful Rejection**, as above. |
 
-An **Applicant** whose **Patience** runs out leaves, and that counts as a rejection: a **Wrongful Rejection** if their **Verdict** is accept, nothing if it is reject ([Patience](#patience)).
+An **Applicant** whose **Patience** runs out leaves, and that counts as a rejection with no reason: always a **Wrongful Rejection**, whatever their **Verdict** ([Patience](#patience)).
 
 - So a wrong acceptance never produces a **Worker**: only a **Wrongful Rejection** outlasts the desk.
-- When and how a **Wrongful Rejection** is penalised, and whether and when the player learns of it, are #87.
-- How the player gives a reason for a rejection is #86.
+- When and how a **Wrongful Rejection** is penalised are #87. Whether and when the player learns of it depends on #109, which reconsiders revealing a rejection's result at the desk.
 - A story route in which the player and the **Registrar** set aside a **Regulation** is #88.
+
+### The reason for a rejection
+
+Decided in #86.
+
+- A reason is required only when the player's judgement is reject: the player names exactly one **Regulation** in force as failing. An acceptance the **Registrar**'s check turns into a rejection needs none, since the player's judgement was accept.
+- The reason is correct when the **Verdict** is reject and the named **Regulation** fails. When more than one fails, naming any one of them is correct.
+- A rejection without a correct reason is a **Wrongful Rejection**: a right **Verdict** reached by the wrong reason is still one. It is one kind of mistake with one penalty (#87); the record can say which case it was.
+- Whether anything at the desk shows if the reason was right is #109.
+- Reasons are in the first version, as a placeholder: even with few **Regulations** to choose from, they let the interface be tried early.
+- Planned harder steps, for the difficulty curve in #106: also naming the fields that break the **Regulation**, and naming every **Regulation** that fails. The groundwork for the first is #110.
 
 ## A day's Inspections
 
@@ -94,7 +105,7 @@ Decided in #70.
 
 - Each **Applicant** brings their own **Patience**, drawn from a range their temperament sets ([Generated Applicants](#generated-applicants)).
 - **Patience** drains from when the **Applicant** hands over their **Documents** until the player judges them, at the same rate for every **Applicant**. The **Registrar**'s check does not run against it.
-- When it runs out, the **Applicant** leaves, and that counts as a rejection ([After a judgement](#after-a-judgement)). So waiting out a hard case is no safer than rejecting it.
+- When it runs out, the **Applicant** leaves, and that counts as a rejection with no reason, so always a **Wrongful Rejection** ([After a judgement](#after-a-judgement)). So waiting out a hard case is never safer than rejecting it.
 - The player can always read how much **Patience** is left. How it is shown is presentation, out of scope here.
 - Nothing restores or pauses **Patience** for now. Whether a desk tool can is #67.
 - **Patience** is left out of the smallest playable **Inspection** (#63), and added once the core loop plays.
