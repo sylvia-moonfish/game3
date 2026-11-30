@@ -59,6 +59,7 @@ Both kinds of issue below are intake issues: label them `needs-triage`, never `r
 - **Work for another role**: when your work leaves another role something to do (a gap or error in its doc, a decision it owns, follow-up work your change causes), open an issue for it and carry on. If it blocks the current task, tell the user as well. Describe the outcome the owning role must deliver: what the player sees, and when it is done. The owning role decides how it is built and checks how the engine behaves.
 - **Your own open questions**: before a session ends with questions still open, open an issue for your own role that lists them.
 - **A question that waits on another open issue** gets its own intake issue, blocked by that issue. Added to an issue that can be grilled sooner, it either holds that issue back or leaves it closing with the question still open.
+- **A question that waits on a loop not designed yet**, one with no intake issue of its own, gets a standalone intake issue whose body first names that loop. The session that picks it up drafts the loop's intake issue with the user and moves the question under it as a sub-issue, rather than grilling the question.
 
 A question that already belongs to an open intake issue needs no new one: comment on that issue with what it inherits from your work and the doc that records it.
 
