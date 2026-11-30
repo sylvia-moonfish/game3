@@ -40,8 +40,13 @@ _Korean_: 인력 사무소
 ### Play
 
 **Inspection**:
-The document puzzle in which the player judges one **Applicant**, accepting or rejecting them.
+One **Applicant**'s visit to the desk, from arrival until they leave, in which the player judges them.
 _Korean_: 심사
+
+**Review**:
+The part of an **Inspection** from the handover of the **Documents** until the player hands them back to the **Applicant** or passes them to the **Registrar**, in which the player examines the **Documents** and judges. Handing them back or on gives the judgement. What runs during it: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Avoid_: puzzle
+_Korean_: 검토
 
 **Regulation**:
 A condition, set by the home country, that an **Applicant**'s documents must meet for the **Applicant** to be accepted. How **Regulations** decide acceptance: [docs/designer/inspection.md](docs/designer/inspection.md).
@@ -69,7 +74,7 @@ _Avoid_: misjudgement, false rejection; 오판, 부당 거부 in Korean
 _Korean_: 부당한 거부
 
 **Patience**:
-How long an **Applicant** at the desk will wait for the player's judgement before leaving. Each **Applicant** has their own. What happens when it runs out: [docs/designer/inspection.md](docs/designer/inspection.md).
+How long an **Applicant** will wait during the **Review** for the player's judgement before leaving. Each **Applicant** has their own. What happens when it runs out: [docs/designer/inspection.md](docs/designer/inspection.md).
 _Korean_: 인내심
 
 **Gig**:
