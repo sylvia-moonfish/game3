@@ -40,6 +40,10 @@ Multi-context repo (presence of `GLOSSARY-MAP.md` at the root):
         └── docs/adr/
 ```
 
+## Writing during a grilling
+
+The domain-modeling skill updates `GLOSSARY.md` inline as each term is resolved. In this repo, glossary and doc writes wait for [Closing a grilling](roles.md#closing-a-grilling): the user confirms the summary first.
+
 ## Use the glossary's vocabulary
 
 When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `GLOSSARY.md`. Don't drift to synonyms the glossary explicitly avoids.

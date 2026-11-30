@@ -14,7 +14,7 @@ Rules shared by all roles are in [docs/agents/roles.md](../agents/roles.md).
 The user's stated rules for designing this game. Recommend within them.
 
 - **Each gameplay loop stands alone.** One loop does its job and the next loop does not re-check it: **Inspection** filters **Applicants**, and assigning **Workers** to **Gigs** is a separate loop.
-- **Add a term or rule only when the loop or content that needs it is being designed.** Leave a question for a loop that does not exist yet open, and queue it as an issue.
+- **Add a term or rule only when the loop or content that needs it is being designed.** Leave a question for a loop that does not exist yet open, and queue it as an issue. A placeholder for variation already planned is fine, such as a field with one value for now: record it as a placeholder.
 - **Continuity across days belongs to later loops and special workers**, not to the **Inspection** loop.
 
 ## Recording decisions
