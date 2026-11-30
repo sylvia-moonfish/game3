@@ -82,7 +82,7 @@ An **Applicant** whose **Patience** runs out leaves, and that counts as a reject
 
 Decided in #86.
 
-- Every rejection carries a reason: the player names exactly one **Regulation** in force as failing.
+- A reason is required only when the player's judgement is reject: the player names exactly one **Regulation** in force as failing. An acceptance the **Registrar**'s check turns into a rejection needs none, since the player's judgement was accept.
 - The reason is correct when the **Verdict** is reject and the named **Regulation** fails. When more than one fails, naming any one of them is correct.
 - A rejection without a correct reason is a **Wrongful Rejection**: a right **Verdict** reached by the wrong reason is still one. It is one kind of mistake with one penalty (#87); the record can say which case it was.
 - Whether anything at the desk shows if the reason was right is #109.
