@@ -2,7 +2,7 @@
 
 Read this before designing anything that spans more than one day, or that touches who is an **Applicant** or a **Worker**. Decided in #21.
 
-Each day starts over. Loops that carry state across days are not designed yet; they will add their own terms and rules.
+Each day starts over. Loops that carry state across days are not designed yet; they will add their own terms and rules. The day count does not define a playthrough or its difficulty: the main story's progress defines the playthrough, and difficulty changes with that progress ([playthrough.md](playthrough.md)).
 
 ## Workers
 
