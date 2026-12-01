@@ -14,7 +14,7 @@ Write every PR body with the `pr` skill.
 
 ### Issue tracker
 
-Issues live in GitHub Issues on `sylvia-moonfish/noera`. Read an issue with `python scripts/read_issue.py <number>`; create or edit one with the commands in `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues on `sylvia-moonfish/noera`. Read an issue with `python scripts/read_issue.py <number>`, adding `--brief` for one read only as background; create or edit one with the commands in `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
