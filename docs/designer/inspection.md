@@ -8,7 +8,7 @@ Read this before designing anything the player judges at the desk: documents, fa
 - A **Regulation** can require a document, constrain a fact shown on a document, or require two or more documents to agree with each other.
 - Any of these can be conditional: it applies only when a field on a **Document** has a given value, such as a work permit required only when the **Applicant**'s status is non-citizen. Decided in #65.
 - Being qualified to work in the area and having complete documents are not separate checks: each is a kind of **Regulation**. An **Applicant** proves they are qualified through the documents they submit.
-- **Regulations** judge only the documents the **Applicant** submits.
+- **Regulations** judge only the documents the **Applicant** submits. That includes any they hold back until a **Procedure** asks for them: the **Verdict** judges every **Document** the **Applicant** holds, not only what is on the desk at first. Decided in #109; see [Procedures](#procedures).
 
 ## Documents
 
@@ -55,39 +55,53 @@ The user's starting plan, to be confirmed in #103 once the lore exists:
 
 ## After a judgement
 
-Decided in #69.
+Decided in #69; what a rejection reveals, and **Procedures**, in #109.
 
-- Every acceptance goes to the **Registrar**, who checks it against the **Verdict**. Her check is always right.
+- A judgement is only accept or reject. The player gives no reason for a rejection.
+- Every acceptance goes to the **Registrar**, who checks it against the **Verdict**. Her check is always right. She does not check rejections.
+- Her check also fails an acceptance made while a **Procedure** called for on the desk was never performed, even when the **Verdict** is accept.
 - Each check spends the same amount of the **Registrar**'s **Focus**, whatever its outcome.
 - **Focus** refills at the start of every day.
 - When **Focus** runs out, the **Inspection** part of the day ends ([A day's Inspections](#a-days-inspections)).
 
 What follows each judgement:
 
-| Judgement | **Verdict** | What follows |
-| --------- | ----------- | ------------ |
-| Accept    | Accept      | **Focus** is spent. The **Applicant** becomes a **Worker**. |
-| Accept    | Reject      | **Focus** is spent. The **Applicant** is rejected, and the **Registrar** tells the player every **Regulation** that failed. |
-| Reject, correct reason | Reject | Nothing follows. |
-| Reject, wrong reason   | Reject | A **Wrongful Rejection**. Nothing shows at the desk; it is recorded, and the player is penalised later. |
-| Reject, any reason     | Accept | A **Wrongful Rejection**, as above. |
+| Judgement | Case | What follows |
+| --------- | ---- | ------------ |
+| Accept | **Verdict** accept, every **Procedure** called for performed | **Focus** is spent. The **Applicant** becomes a **Worker**. |
+| Accept | **Verdict** reject, or a **Procedure** called for skipped | **Focus** is spent. The **Applicant** is rejected, and the **Registrar** tells the player every **Regulation** that failed and every **Procedure** left unperformed. |
+| Reject | Some **Regulation** fails finally | Nothing follows. |
+| Reject | No **Regulation** fails finally | A **Wrongful Rejection**. Nothing shows at the desk; the **Applicant** files a **Complaint**. |
 
-An **Applicant** whose **Patience** runs out leaves, and that counts as a rejection with no reason: always a **Wrongful Rejection**, whatever their **Verdict** ([Patience](#patience)).
+An **Applicant** whose **Patience** runs out leaves, and that counts as a rejection: always a **Wrongful Rejection**, whatever their **Verdict** ([Patience](#patience)).
 
 - So a wrong acceptance never produces a **Worker**: only a **Wrongful Rejection** outlasts the desk.
-- When and how a **Wrongful Rejection** is penalised are #87. Whether and when the player learns of it depends on #109, which reconsiders revealing a rejection's result at the desk.
 - A story route in which the player and the **Registrar** set aside a **Regulation** is #88.
 
-### The reason for a rejection
+### When a rejection is correct
 
-Decided in #86.
+- A rejection is correct when at least one **Regulation** fails finally. A failure is final when that kind of violation has no **Procedure**, or its **Procedure** was performed and did not fix it.
+- A rejection with no final failure is a **Wrongful Rejection**, whatever the **Verdict**. So an **Applicant** with a missing **Document** (fixable by asking) and an expired one (final, say) can be rejected without asking, since the expired one settles it.
+- It is one kind of mistake with one penalty (#87).
+- This replaces the reason for a rejection decided in #86, and the harder steps planned on it (naming the fields that break a **Regulation**, naming every failing **Regulation**).
 
-- A reason is required only when the player's judgement is reject: the player names exactly one **Regulation** in force as failing. An acceptance the **Registrar**'s check turns into a rejection needs none, since the player's judgement was accept.
-- The reason is correct when the **Verdict** is reject and the named **Regulation** fails. When more than one fails, naming any one of them is correct.
-- A rejection without a correct reason is a **Wrongful Rejection**: a right **Verdict** reached by the wrong reason is still one. It is one kind of mistake with one penalty (#87); the record can say which case it was.
-- Whether anything at the desk shows if the reason was right is #109.
-- Reasons are in the first version, as a placeholder: even with few **Regulations** to choose from, they let the interface be tried early.
-- Planned harder steps, for the difficulty curve in #106: also naming the fields that break the **Regulation**, and naming every **Regulation** that fails. The groundwork for the first is #110.
+### Procedures
+
+- A **Procedure** belongs to a kind of violation, not to each **Regulation**, and only some kinds have one. It is performed during the **Review**, before the judgement.
+- For now there is one: asking for a missing **Document**. The **Applicant** either hands it over, which fixes the violation so the player goes on checking the rest, or does not have it, which makes the violation final. More kinds come with the faults (#66) and the desk tools (#67).
+- A **Procedure** is valid exactly when the violation it addresses shows on the **Documents** on the desk, whatever the **Applicant** holds back. Asking for a **Document** is valid when a **Regulation** in force requires it and it is not on the desk, whether or not the **Applicant** turns out to hold it. Careful reading always avoids an invalid one.
+- An invalid **Procedure** drops the **Applicant** to their next **Patience** step ([How Patience shows](#how-patience-shows)). There is no separate count. A walk-out caused this way is an ordinary walk-out.
+- **Procedures** are in the smallest playable **Inspection** (#63). Invalid ones cost nothing until **Patience** is added.
+
+### Complaints
+
+- No rejection's result is revealed at the desk. Every **Wrongful Rejection** files a **Complaint**, walk-outs included, so a rejection without one was correct.
+- A **Complaint** shows:
+  - the **Applicant**'s portrait and name;
+  - each skipped **Procedure**, with the violation it was for;
+  - that they met every **Regulation**, only when their **Verdict** was accept.
+- A walk-out's **Complaint** says only how they were treated, and nothing about the **Verdict**.
+- The player sees the **Complaints** later, and the penalty is applied then. When that is waits for the design of the whole day; it and the penalty's form are #87. A **Complaint**'s fiction and wording are #116.
 
 ## A day's Inspections
 
@@ -106,8 +120,8 @@ Decided in #70.
 
 - Each **Applicant** brings their own **Patience**, drawn from a range their temperament sets ([Generated Applicants](#generated-applicants)).
 - **Patience** drains only during the **Review**, at the same rate for every **Applicant**: from the handover of the **Documents** until the player hands them back or passes them to the **Registrar**, the action that gives the judgement. The greeting, the handover, the **Registrar**'s check and what follows the judgement do not run against it. Decided in #100.
-- Choosing a rejection's reason comes before the **Documents** are handed back, so **Patience** keeps draining while the player chooses.
-- When it runs out, the **Applicant** leaves, and that counts as a rejection with no reason, so always a **Wrongful Rejection** ([After a judgement](#after-a-judgement)). So waiting out a hard case is never safer than rejecting it.
+- **Procedures** happen during the **Review**, so **Patience** keeps draining while the player performs them.
+- When it runs out, the **Applicant** leaves, and that counts as a rejection with no final failure, so always a **Wrongful Rejection** ([After a judgement](#after-a-judgement)). So waiting out a hard case is never safer than rejecting it.
 - Nothing restores or pauses **Patience** for now. Whether a desk tool can is #67.
 - **Patience** is left out of the smallest playable **Inspection** (#63), and added once the core loop plays.
 

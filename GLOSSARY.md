@@ -21,7 +21,7 @@ _Avoid_: Office Chief, Agency Director, agent, overseer
 _Korean_: 사무소장
 
 **Registrar**:
-The **Labour Agency** staff member beside the **Branch Manager** at the desk, who checks each **Applicant** the player accepts against the **Verdict**. How the check plays: [docs/designer/inspection.md](docs/designer/inspection.md).
+The **Labour Agency** staff member beside the **Branch Manager** at the desk, who checks each **Applicant** the player accepts against the **Verdict**. She does not check rejections. How the check plays: [docs/designer/inspection.md](docs/designer/inspection.md).
 _Avoid_: Verifier, checker, assistant
 _Korean_: 기록원
 
@@ -69,9 +69,19 @@ _Avoid_: mana, magical resource, stamina; 마력 in Korean
 _Korean_: 집중력
 
 **Wrongful Rejection**:
-A rejection without a correct reason: either the **Applicant**'s **Verdict** is accept, or it is reject but the **Regulation** the player named as the reason holds. No one catches it at the desk; what counts as a correct reason, and how it is penalised: [docs/designer/inspection.md](docs/designer/inspection.md).
+A rejection made when no **Regulation** fails finally, whatever the **Verdict**. A failure is final when that kind of violation has no **Procedure**, or its **Procedure** was performed and did not fix it. No one catches it at the desk; the **Applicant** files a **Complaint**. How it is penalised: [docs/designer/inspection.md](docs/designer/inspection.md).
 _Avoid_: misjudgement, false rejection; 오판, 부당 거부 in Korean
 _Korean_: 부당한 거부
+
+**Procedure**:
+A step the player must take during the **Review** for a kind of violation showing on the **Documents**, before judging. Its result can fix the violation or make it final. Only some kinds of violation have one. Which exist and how they play: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Avoid_: action, inquiry, step; 조치, 행동 in Korean
+_Korean_: 절차
+
+**Complaint**:
+What an **Applicant** files against the **Labour Agency** after a **Wrongful Rejection**, which the player sees later. What it shows: [docs/designer/inspection.md](docs/designer/inspection.md).
+_Avoid_: grievance, appeal; 항의, 불만 in Korean
+_Korean_: 민원
 
 **Patience**:
 How long an **Applicant** will wait during the **Review** for the player's judgement before leaving. Each **Applicant** has their own. What happens when it runs out: [docs/designer/inspection.md](docs/designer/inspection.md).
