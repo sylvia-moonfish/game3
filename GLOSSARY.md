@@ -26,7 +26,7 @@ _Avoid_: Office Chief, Agency Director, agent, overseer
 _Korean_: 사무소장
 
 **Registrar**:
-The **Labour Agency** staff member beside the **Branch Manager** at the desk, who checks each **Applicant** the player accepts against the **Verdict**. She does not check rejections. How the check plays: [docs/designer/inspection.md](docs/designer/inspection.md).
+One body (단말 개체) of the Shenetti who owns the **Labour Agency**, placed beside the **Branch Manager** at the desk, who checks each **Applicant** the player accepts against the **Verdict**. She does not check rejections. How the check plays: [docs/designer/inspection.md](docs/designer/inspection.md). Who she is: [docs/writer/nefertia.md](docs/writer/nefertia.md).
 _Avoid_: Verifier, checker, assistant
 _Korean_: 기록원
 
