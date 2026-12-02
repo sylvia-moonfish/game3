@@ -42,14 +42,19 @@ Every piece of the game goes through the same steps, one topic at a time:
 
 ### Closing a grilling
 
-Present the summary on its own, once the last round is answered, and wait for the user to confirm it. Once they do, and before writing the PR:
+Once the last round is answered:
 
-1. List every question the grilling left open, and every line in another compartment that the decisions now contradict or should point to.
+1. Build the **follow-ups** list:
+   - every question the grilling left open;
+   - every line in another compartment that the decisions now contradict or should point to;
+   - every edit the docs need beyond the decisions themselves, such as bolding a term elsewhere in the doc or updating an index line.
+
    When a decision reverses an earlier issue's, also list every issue that issue's decision reached: `gh search issues "#<n>" --repo sylvia-moonfish/noera` finds every issue whose body or comments name it. Read each hit for a premise the reversal breaks.
-2. Settle each item on the list as [Handoffs](#handoffs) says: a new intake issue (one topic each), or a comment on an open one. Make each new issue a sub-issue of the intake parent where [triage-labels.md](triage-labels.md#who-opens-ready-issues) says so.
-3. Write the docs from the confirmed summary, linking those issues. Every line you write traces to an item of the summary. A case the writing turns up that the summary does not cover goes to the user as a question before the PR opens.
+2. Present the summary on its own in two parts, **Decisions** and **Follow-ups**, each follow-up naming how it is settled: a new intake issue, a comment on an open one, or an edit in this PR. Wait for the user to confirm it.
+3. Settle each follow-up as [Handoffs](#handoffs) says: a new intake issue (one topic each), or a comment on an open one. Make each new issue a sub-issue of the intake parent where [triage-labels.md](triage-labels.md#who-opens-ready-issues) says so.
+4. Write the docs from the confirmed summary, linking those issues. Every line you write traces to an item of the summary. A case the writing turns up that the summary does not cover goes to the user as a question before the PR opens.
 
-Done when every item on the list names an issue.
+Done when every follow-up names an issue or an edit in the PR.
 
 ## Handoffs
 
