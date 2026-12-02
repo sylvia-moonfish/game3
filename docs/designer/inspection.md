@@ -100,8 +100,8 @@ An **Applicant** whose **Patience** runs out leaves, and that counts as a reject
   - the **Applicant**'s portrait and name;
   - each skipped **Procedure**, with the violation it was for;
   - that they met every **Regulation**, only when their **Verdict** was accept.
-- A walk-out's **Complaint** says only how they were treated, and nothing about the **Verdict**.
-- The player sees the **Complaints** later, and the penalty is applied then. When that is waits for the design of the whole day; it and the penalty's form are #87. A **Complaint**'s fiction and wording are #116.
+- A walk-out's **Complaint** shows their portrait and name, and otherwise only that they were kept waiting until they left, with no skipped **Procedures** and nothing about the **Verdict**.
+- The player sees the **Complaints** later, and the penalty is applied then. When that is waits for the design of the whole day; it and the penalty's form are #87. A **Complaint**'s fiction and wording: [docs/writer/complaint.md](../writer/complaint.md).
 
 ## A day's Inspections
 
