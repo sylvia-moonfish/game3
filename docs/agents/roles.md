@@ -52,7 +52,7 @@ Once the last round is answered:
    When a decision reverses an earlier issue's, also list every issue that issue's decision reached: `gh search issues "#<n>" --repo sylvia-moonfish/noera` finds every issue whose body or comments name it. Read each hit for a premise the reversal breaks.
 2. Present the summary on its own in two parts, **Decisions** and **Follow-ups**, each follow-up naming how it is settled: a new intake issue, a comment on an open one, or an edit in this PR. Wait for the user to confirm it.
 3. Settle each follow-up as [Handoffs](#handoffs) says: a new intake issue (one topic each), or a comment on an open one. Make each new issue a sub-issue of the intake parent where [triage-labels.md](triage-labels.md#who-opens-ready-issues) says so.
-4. Write the docs from the confirmed summary, linking those issues. Every line you write traces to an item of the summary. A case the writing turns up that the summary does not cover goes to the user as a question before the PR opens.
+4. Write the docs from the confirmed summary, linking those issues. Every line you write traces to an item of the summary. A case the writing turns up that the summary does not cover goes to the user as a question before the PR opens. Before the PR opens, check each new line against its item, keeping the summary's own words wherever it gives them.
 
 Done when every follow-up names an issue or an edit in the PR.
 
