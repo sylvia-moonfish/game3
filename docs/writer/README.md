@@ -15,6 +15,10 @@ Korean is the game's source language ([ADR-0003](../adr/0003-korean-is-the-sourc
 - When a grilling settles a new character, place or item, even one named only in passing, ask its romanized spelling in the same round; its doc gives it (for example 하린 → `harin`).
 - Issues, PRs and commit messages are in English, even from writer sessions.
 
+## Closing a grilling
+
+Close every grilling with [Closing a grilling](../agents/roles.md#closing-a-grilling) before the summary: its summary format lists the follow-ups for the user to confirm.
+
 ## Reads from other roles
 
 - **designer**: the structure (objectives, branching, endings, pacing) the words have to fit.

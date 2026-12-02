@@ -21,6 +21,8 @@ The user's stated rules for designing this game. Recommend within them.
 
 Record design decisions in this compartment, not as ADRs: once the design docs are complete, they explain why.
 
+Close every grilling with [Closing a grilling](../agents/roles.md#closing-a-grilling) before the summary: its summary format lists the follow-ups for the user to confirm.
+
 ## Index
 
 - [inspection.md](inspection.md): what makes an **Applicant** acceptable, what a **Document** shows and the kinds of **Document**, the **Verdict**, what follows a judgement (the **Registrar**'s check, **Procedures**, when a rejection is correct, **Wrongful Rejections** and **Complaints**), the shape of a day's **Inspections** (**Focus**, the line, **Patience** and how it shows during the **Review**), what varies between generated **Applicants** (**Species**, temperament, **Patience**) and what never does, and how the **Regulations** in force change over the game (what drives them: [playthrough.md](playthrough.md)). Read before designing documents, faults, desk tools, what follows a judgement, **Applicants**, or difficulty.
