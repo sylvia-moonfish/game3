@@ -16,7 +16,7 @@ Decided in #65 and #79. The first version's **Documents**, statuses and fields a
 
 - The kinds of **Document** form a fixed catalogue. Every **Document** of a kind shows the same fields.
 - This compartment names each kind by what it is for, such as "identity **Document**". Who issues it in the world, and its in-world name, are the writer's, in #72.
-- Every field is a fact about the **Applicant** (name, species…) or about the **Document** itself (date of issue, issuer, number). No field vouches for a third party, such as a sponsor or an employer.
+- Every field is a fact about the **Applicant** (name, **Species**…) or about the **Document** itself (date of issue, issuer, number). No field vouches for a third party, such as a sponsor or an employer.
 - The game has a current date the player can see at the desk, so a field can be a date that **Regulations** check against it. Whether an expired **Document** is a kind of fault is #66.
 - An **Applicant** may submit a **Document** that no **Regulation** in force concerns. It never affects the **Verdict**; the player has to judge that it can be ignored. Which extras an **Applicant** can plausibly bring is #80.
 
@@ -134,7 +134,7 @@ Decided in #100.
 - The last step, about to leave, always shows before the **Applicant** leaves.
 - Poses and expressions always show the current step. Lines add to them, but the read never depends on them.
 - Each step after the first has exactly one waiting line, said once when the **Applicant** reaches it. The handover line opens the first step. There are no other waiting lines. The lines themselves are the writer's ([applicant-dialogue.md](../writer/applicant-dialogue.md), #98).
-- Every temperament uses the same poses and expressions at each step for now; an impatient **Applicant** only reaches each step sooner. Poses and expressions styled by temperament, for flavour or balance, are a placeholder for later. Waiting lines keep the voice #98 gives them, and **Looks** still follow species and temperament ([What varies](#what-varies)).
+- Every temperament uses the same poses and expressions at each step for now; an impatient **Applicant** only reaches each step sooner. Poses and expressions styled by temperament, for flavour or balance, are a placeholder for later. Waiting lines keep the voice #98 gives them, and **Looks** still follow **Species** and temperament ([What varies](#what-varies)).
 
 ## Generated Applicants
 
@@ -142,25 +142,24 @@ Decided in #71. People who are not procedurally generated are #24.
 
 ### A person behind the Documents
 
-- Each generated **Applicant** is a person with a set of true facts, such as their name, species and status. Their **Documents** are made from those facts, and show them except where a fault makes a **Document** differ. The kinds of fault, and whether one can change the true facts themselves (a forged **Document**, say), are #66.
-- "Species" is a working name, as "identity **Document**" is. What the world calls it, and whether it gets a glossary term, are the writer's, in #93.
+- Each generated **Applicant** is a person with a set of true facts, such as their name, **Species** and status. Their **Documents** are made from those facts, and show them except where a fault makes a **Document** differ. The kinds of fault, and whether one can change the true facts themselves (a forged **Document**, say), are #66.
 
 ### What varies
 
-- **Species**: each **Applicant** has exactly one. It is a true fact that a **Document** can show, so **Regulations** can read it. Which **Document** shows it is #103; which species exist is #93.
-- **Name**: a true fact, drawn from a list for the **Applicant**'s species (#93), and shown on **Documents** like any other fact.
+- **Species**: each **Applicant** has exactly one. It is a true fact that a **Document** can show, so **Regulations** can read it. Which **Document** shows it is #103; which **Species** appear as **Applicants**: [species.md](../writer/species.md).
+- **Name**: a true fact, drawn from a name list, and shown on **Documents** like any other fact. Whether a list belongs to a **Species**, a culture or both is #122.
 - **Status** and the other facts on their **Documents**: see [Status](#status); which fields each kind shows is #103.
-- **Temperament**: one of a few levels from impatient to patient, drawn at random. Their species skews the odds, so the lore that a species is impatient shows in its **Applicants**; other true facts may skew it later. It is a true fact that no **Document** shows, and the player sees it only through the **Applicant**, never as a label.
+- **Temperament**: one of three levels, impatient, even and patient (급함, 무난함, 느긋함; [species.md](../writer/species.md#기질)), drawn at random. Their **Species** skews the odds, so the lore that a species is impatient shows in its **Applicants**; other true facts may skew it later. It is a true fact that no **Document** shows, and the player sees it only through the **Applicant**, never as a label.
 - **Patience**: drawn at random from a range set by their temperament.
-- **Looks**: follow species and temperament, and carry nothing else. How portraits are built is the developer's and the art's.
+- **Looks**: follow **Species** and temperament, and carry nothing else. How portraits are built is the developer's and the art's.
 - What an **Applicant** says follows their temperament; the rest is #73.
 
-Which temperament levels exist and each species' odds come from the writer's lore (#93), turned into numbers by the spec. The **Patience** differences between temperaments stay a tendency the player can notice but never has to plan around: they present the lore, they do not add play.
+Each **Species**' lean comes from the writer's lore (#122), turned into odds by the spec. The base odds favour even: it is the most likely level, and impatient and patient are less likely. A **Species** with no lean draws from the base odds, so no lean and a lean towards even give the same odds. A lean towards impatient or patient shifts the odds from the base towards that level. The numbers are balance, left to the spec. The **Patience** differences between temperaments stay a tendency the player can notice but never has to plan around: they present the lore, they do not add play.
 
 ### What never varies
 
 - No trait outside the **Documents**, such as looks, temperament, speech or **Patience**, hints at the **Verdict**: each is drawn without regard to it. #77 may revisit this.
-- Every **Applicant** has exactly one species and brings at least one **Document**. Every one brings an application ([The kinds](#the-kinds)); the rest is #103, and extras are #80.
+- Every **Applicant** has exactly one **Species** and brings at least one **Document**. Every one brings an application ([The kinds](#the-kinds)); the rest is #103, and extras are #80.
 - **Patience** drains at the same rate for all; only its starting amount differs.
 - A generated **Applicant** lasts one day. No generated person comes back on a later day; anyone who recurs is one of #24's.
 - Generated **Applicants** carry no work-related traits, such as skills, strength or a trade. **Inspection** does not check suitability for work; what a **Worker** brings to a **Gig** is #94.
