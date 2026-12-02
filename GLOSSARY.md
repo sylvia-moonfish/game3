@@ -84,7 +84,7 @@ _Avoid_: action, inquiry, step; 조치, 행동 in Korean
 _Korean_: 절차
 
 **Complaint**:
-What an **Applicant** files against the **Labour Agency** after a **Wrongful Rejection**, which the player sees later. What it shows: [docs/designer/inspection.md](docs/designer/inspection.md).
+What an **Applicant** files against the **Labour Agency** after a **Wrongful Rejection**, which the player sees later. What it shows: [docs/designer/inspection.md](docs/designer/inspection.md). Its fiction and wording: [docs/writer/complaint.md](docs/writer/complaint.md).
 _Avoid_: grievance, appeal; 항의, 불만 in Korean
 _Korean_: 민원
 
