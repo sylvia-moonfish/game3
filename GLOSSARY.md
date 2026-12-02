@@ -11,6 +11,11 @@ A person at the player's desk who has not yet been accepted or rejected.
 _Avoid_: Worker (before acceptance)
 _Korean_: 지원자
 
+**Species**:
+A kind of thinking being in the world. Every generated **Applicant** has exactly one. Which species appear as **Applicants**: [docs/writer/species.md](docs/writer/species.md).
+_Avoid_: race; 인종 in Korean
+_Korean_: 종족
+
 **Worker**:
 An **Applicant** the player accepted as allowed to work in the area for that day, who can now be assigned to a **Gig**. A **Worker** does not necessarily live in the town. How the day starts over: [docs/designer/daily-cycle.md](docs/designer/daily-cycle.md).
 _Korean_: 일꾼
