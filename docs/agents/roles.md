@@ -34,7 +34,7 @@ The user has design and story documents of their own. They are input to a grilli
 
 Every piece of the game goes through the same steps, one topic at a time:
 
-1. A grilling of one intake issue by the role that owns it (designer, writer, or both in separate sessions). Before the first round, run `gh search issues "<term>" --repo sylvia-moonfish/noera --state open` for each of the topic's glossary terms, English and Korean. A question another open issue already asks joins the grilling, and that issue gets a comment at closing.
+1. A grilling of one intake issue by the role that owns it (designer, writer, or both in separate sessions). Before the first round, run `gh search issues "<term>" --repo sylvia-moonfish/noera --state open` for each of the topic's glossary terms, English and Korean. A question another open issue already asks joins the grilling, and that issue gets a comment at closing. Each round restates every open question in full, with its body and recommendation, including questions carried over from an earlier round.
 2. One PR that records the outcome in the glossary and the owning compartment. Anything outside the topic becomes a new intake issue. Close the grilling first ([Closing a grilling](#closing-a-grilling)).
 3. `/to-spec`, then `/to-tickets`, which open the `ready-*` issues.
 4. A developer session builds them.
