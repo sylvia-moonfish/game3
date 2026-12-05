@@ -63,6 +63,7 @@ Translations are monolingual gettext PO files with Korean as the source ([ADR-00
 
 - **File location**: each feature's `content/` folder holds its `ko.po`, `en.po` and so on. Text that belongs to no feature goes under `shared/` in the same way.
 - **Keys** are lowercase ASCII, separated by dots, starting with the folder name: the feature name, or `shared` (e.g. `inspection.stamp.approve`). Each named thing in the story uses the romanized spelling the writer records (e.g. `story.harin.greeting`).
+- **English names of world terms** (Guild, Chapter, High Archon) come from the writer doc that defines the term: search `docs/writer/` for `영어로는` before translating one.
 - **Korean is edited in the repo or in Weblate**, one after the other: see [weblate.md](weblate.md#editing-korean).
 - **The game's name is the key `shared.title`**: Godot translates the project name for the window title. Never put a literal name back in the project name. The custom user directory pins the save folder to the codename (`%APPDATA%\Noera`), because Godot names that folder after the raw project name.
 - **The Windows exe's Product name and File description are the English title in every locale**, as the Windows Desktop export preset sets them. Programs in Korea commonly carry an English name outside the program, and the exe holds only one string per field.

@@ -13,6 +13,7 @@ Korean is the game's source language ([ADR-0003](../adr/0003-korean-is-the-sourc
 - Use each glossary term's `_Korean_` word, never a synonym.
 - For a working name with no glossary entry (another role's placeholder), pick one Korean word, mark it as temporary in the doc with the issue that settles it, and tell the user which word you picked.
 - When a grilling settles a new character, place or item, even one named only in passing, ask its romanized spelling in the same round; its doc gives it (for example 하린 → `harin`).
+- When a grilling settles a term's English name, the doc that defines the term gives it on the term's line as `영어로는 <name>.` (for example 지부 → `영어로는 Chapter.`), with any usage the grilling settles beside it: plural, form of address, short form.
 - Issues, PRs and commit messages are in English, even from writer sessions.
 
 ## Closing a grilling
